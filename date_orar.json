@@ -14,42 +14,265 @@
     "16:00-18:00",
     "18:00-20:00"
   ],
-  "ani_studiu": [ 3 ],
-  "serie": [
+  "ani_studiu": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "serii": [
+    "A",
+    "B"
+  ],
+  "grupe": [
     {
-      "id": "A",
-      "grupe": [
-        {
-          "id": "1301",
-          "semigrupe": [
-            "1301A",
-            "1301B"
-          ],
-          "nr_studenti": 28
-        },
-        {
-          "id": "1302",
-          "semigrupe": [
-            "1302B",
-            "1302A"
-          ],
-          "nr_studenti": 26
-        },
-        {
-          "id": "1303",
-          "semigrupe": [
-            "1303A",
-            "1303B"
-          ],
-          "nr_studenti": 27
-        }
-      ]
+      "an_studiu": 1,
+      "serie": "A",
+      "id": "1101",
+      "semigrupe": [
+        "1101A",
+        "1101B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 1,
+      "serie": "A",
+      "id": "1102",
+      "semigrupe": [
+        "1102A",
+        "1102B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 1,
+      "serie": "A",
+      "id": "1103",
+      "semigrupe": [
+        "1103A",
+        "1103B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 1,
+      "serie": "B",
+      "id": "1104",
+      "semigrupe": [
+        "1104A",
+        "1104B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 1,
+      "serie": "B",
+      "id": "1105",
+      "semigrupe": [
+        "1105A",
+        "1105B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 1,
+      "serie": "B",
+      "id": "1106",
+      "semigrupe": [
+        "1106A",
+        "1106B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 2,
+      "serie": "A",
+      "id": "1207",
+      "semigrupe": [
+        "1207A",
+        "1207B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 2,
+      "serie": "A",
+      "id": "1208",
+      "semigrupe": [
+        "1208A",
+        "1208B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 2,
+      "serie": "A",
+      "id": "1209",
+      "semigrupe": [
+        "1209A",
+        "1209B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 2,
+      "serie": "B",
+      "id": "1210",
+      "semigrupe": [
+        "1210A",
+        "1210B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 2,
+      "serie": "B",
+      "id": "1211",
+      "semigrupe": [
+        "1211A",
+        "1211B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 2,
+      "serie": "B",
+      "id": "1212",
+      "semigrupe": [
+        "1212A",
+        "1212B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 3,
+      "serie": "A",
+      "id": "1306",
+      "semigrupe": [
+        "1306A",
+        "1306B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 3,
+      "serie": "A",
+      "id": "1307",
+      "semigrupe": [
+        "1307A",
+        "1307B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 3,
+      "serie": "A",
+      "id": "1308",
+      "semigrupe": [
+        "1308A",
+        "1308B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 3,
+      "serie": "B",
+      "id": "1309",
+      "semigrupe": [
+        "1309A",
+        "1309B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 3,
+      "serie": "B",
+      "id": "1310",
+      "semigrupe": [
+        "1310A",
+        "1310B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 3,
+      "serie": "B",
+      "id": "1311",
+      "semigrupe": [
+        "1311A",
+        "1311B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 4,
+      "serie": "A",
+      "id": "1406",
+      "semigrupe": [
+        "1406A",
+        "1406B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 4,
+      "serie": "A",
+      "id": "1407",
+      "semigrupe": [
+        "1407A",
+        "1407B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 4,
+      "serie": "A",
+      "id": "1408",
+      "semigrupe": [
+        "1408A",
+        "1408B"
+      ],
+      "nr_studenti": 28
+    },
+    {
+      "an_studiu": 4,
+      "serie": "B",
+      "id": "1409",
+      "semigrupe": [
+        "1409A",
+        "1409B"
+      ],
+      "nr_studenti": 26
+    },
+    {
+      "an_studiu": 4,
+      "serie": "B",
+      "id": "1410",
+      "semigrupe": [
+        "1410A",
+        "1410B"
+      ],
+      "nr_studenti": 27
+    },
+    {
+      "an_studiu": 4,
+      "serie": "B",
+      "id": "1411",
+      "semigrupe": [
+        "1411A",
+        "1411B"
+      ],
+      "nr_studenti": 26
     }
-  ]
-
+  ],
   "sali": [
     {
-      "id": "AC01",
+      "id": "T3",
+      "tip": "curs"
+    },
+    {
+      "id": "T4",
       "tip": "curs"
     },
     {
@@ -57,435 +280,1898 @@
       "tip": "curs"
     },
     {
-      "id": "C201",
-      "tip": "laborator"
+      "id": "AC03",
+      "tip": "curs"
     },
     {
-      "id": "C202",
-      "tip": "laborator"
+      "id": "AC2-1",
+      "tip": "curs"
     },
     {
-      "id": "C305",
+      "id": "AC2-2",
+      "tip": "curs"
+    },
+    {
+      "id": "PDL",
       "tip": "seminar"
+    },
+    {
+      "id": "SC_Sport",
+      "tip": "seminar"
+    },
+    {
+      "id": "SR_AC3-2",
+      "tip": "seminar"
+    },
+    {
+      "id": "BT_AC3-2",
+      "tip": "seminar"
+    },
+    {
+      "id": "RM_AC2-1",
+      "tip": "seminar"
+    },
+    {
+      "id": "CG_AC3-2",
+      "tip": "seminar"
+    },
+    {
+      "id": "HS_A1-7",
+      "tip": "laborator"
+    },
+    {
+      "id": "AS_C0-4",
+      "tip": "laborator"
+    },
+    {
+      "id": "PT_C2-14",
+      "tip": "laborator"
+    },
+    {
+      "id": "OME_C15b",
+      "tip": "laborator"
+    },
+    {
+      "id": "GV_S2.C",
+      "tip": "laborator"
+    },
+    {
+      "id": "DCi_III.46",
+      "tip": "laborator"
+    },
+    {
+      "id": "AAM_S2.C",
+      "tip": "laborator"
+    },
+    {
+      "id": "PIM_C15b",
+      "tip": "laborator"
+    },
+    {
+      "id": "VG_C3-3",
+      "tip": "laborator"
+    },
+    {
+      "id": "HMC_C0-5",
+      "tip": "laborator"
+    },
+    {
+      "id": "TA_C3-3",
+      "tip": "laborator"
+    },
+    {
+      "id": "BAI_C4-2",
+      "tip": "laborator"
+    },
+    {
+      "id": "MCa_C1-3",
+      "tip": "laborator"
+    },
+    {
+      "id": "PTh_C2-13",
+      "tip": "laborator"
+    },
+    {
+      "id": "CDM_C2-7",
+      "tip": "laborator"
+    },
+    {
+      "id": "PIC_C1-3",
+      "tip": "laborator"
+    },
+    {
+      "id": "BN_C0-5",
+      "tip": "laborator"
+    },
+    {
+      "id": "HE_C2-13",
+      "tip": "laborator"
+    },
+    {
+      "id": "BDF_C2-12",
+      "tip": "laborator"
+    },
+    {
+      "id": "AA_C1-4",
+      "tip": "laborator"
+    },
+    {
+      "id": "IE_C2-7",
+      "tip": "laborator"
+    },
+    {
+      "id": "SA_C2-14",
+      "tip": "laborator"
+    },
+    {
+      "id": "PF_C2-14",
+      "tip": "laborator"
+    },
+    {
+      "id": "ODM_C2-14",
+      "tip": "laborator"
     }
   ],
   "profesori": [
     {
-      "id": "P1",
-      "nume": "Prof. Dr. Ing. Popescu Ion"
+      "id": "P_TD",
+      "nume": "S.l.dr.inf. T. Dumitriu"
     },
     {
-      "id": "P2",
-      "nume": "Conf. Dr. Ing. Ionescu Maria"
+      "id": "P_ES",
+      "nume": "Asoc.dr.ing. E. Serban"
     },
     {
-      "id": "P3",
-      "nume": "S.l. Dr. Ing. Georgescu Andrei"
+      "id": "P_DP",
+      "nume": "Conf.dr. D. Panainte"
     },
     {
-      "id": "P4",
-      "nume": "Asist. Drd. Ing. Vasilescu Elena"
+      "id": "P_RS",
+      "nume": "Prof.dr.mat. R. Strugariu"
     },
     {
-      "id": "P5",
-      "nume": "Conf. Dr. Ing. Dumitrescu Vlad"
+      "id": "P_BC",
+      "nume": "Conf.dr.fiz. B. Ciobanu"
     },
     {
-      "id": "P6",
-      "nume": "S.l. Dr. Ing. Marin Cristian"
+      "id": "P_MR",
+      "nume": "Conf.dr.mat. M. Roman"
+    },
+    {
+      "id": "P_GV",
+      "nume": "S.l.dr.ing. G. Vieriu"
+    },
+    {
+      "id": "P_LT",
+      "nume": "Conf.dr.ing. L. Tiganu"
+    },
+    {
+      "id": "P_NC",
+      "nume": "S.l.dr.ing. N. Cojan"
+    },
+    {
+      "id": "P_RL",
+      "nume": "Prof.dr.ing. R. Lupu"
+    },
+    {
+      "id": "P_MK",
+      "nume": "Prof.dr.ing. M. Kloetzer"
+    },
+    {
+      "id": "P_CD",
+      "nume": "Lect.dr.mat. C. Deliu"
+    },
+    {
+      "id": "P_PH",
+      "nume": "Conf.dr.ing. P. Herghelegiu"
+    },
+    {
+      "id": "P_AB",
+      "nume": "Conf.dr.ing. A. Barleanu"
+    },
+    {
+      "id": "P_PCa",
+      "nume": "Prof.dr.ing. P. Cascaval"
+    },
+    {
+      "id": "P_SCa",
+      "nume": "Conf.dr.ing. S. Caraiman"
+    },
+    {
+      "id": "P_NB",
+      "nume": "Conf.dr.ing. N. Botezatu"
+    },
+    {
+      "id": "P_VM",
+      "nume": "Prof.dr.ing. V. Manta"
+    },
+    {
+      "id": "P_CB",
+      "nume": "Conf.dr.ing. C. Butincu"
+    },
+    {
+      "id": "P_CMi",
+      "nume": "S.l.dr.ing. C. Mironeanu"
+    },
+    {
+      "id": "P_AArc",
+      "nume": "S.l.dr.ing. A. Archip"
+    },
+    {
+      "id": "P_FL",
+      "nume": "Prof.dr.ing. F. Leon"
+    },
+    {
+      "id": "P_AAlex",
+      "nume": "Prof.dr.ing. A. Alexandrescu"
+    },
+    {
+      "id": "P_MG",
+      "nume": "Conf.dr.ing. M. Gavrilescu"
+    },
+    {
+      "id": "P_FP",
+      "nume": "Asoc.dr.ing. F. Pantilimonescu"
+    },
+    {
+      "id": "P_ASt",
+      "nume": "Conf.dr.ing. A. Stan"
+    },
+    {
+      "id": "P_CCi",
+      "nume": "S.l.dr.ing. C. Campanu"
     }
   ],
   "materii": [
     {
-      "id": "IA",
-      "nume": "Inteligenta Artificiala"
+      "id": "BI",
+      "nume": "Bazele informaticii"
     },
     {
-      "id": "BD",
-      "nume": "Baze de Date"
+      "id": "PC",
+      "nume": "Programarea calculatoarelor"
+    },
+    {
+      "id": "ENG",
+      "nume": "Limba engleza"
+    },
+    {
+      "id": "EFS",
+      "nume": "Educatie fizica si sport"
+    },
+    {
+      "id": "AM",
+      "nume": "Analiza matematica"
+    },
+    {
+      "id": "FIZ",
+      "nume": "Fizica"
+    },
+    {
+      "id": "ALG",
+      "nume": "Algebra"
+    },
+    {
+      "id": "CM1",
+      "nume": "Complemente de matematica I"
+    },
+    {
+      "id": "POO",
+      "nume": "Programare orientata pe obiecte"
+    },
+    {
+      "id": "PLA",
+      "nume": "Programare in limbaj de asamblare"
+    },
+    {
+      "id": "DEEA",
+      "nume": "Dispozitive electronice si electronica analogica"
+    },
+    {
+      "id": "ED",
+      "nume": "Electronica digitala"
+    },
+    {
+      "id": "TS",
+      "nume": "Teoria sistemelor"
+    },
+    {
+      "id": "SPD",
+      "nume": "Statistica si prelucrarea datelor"
+    },
+    {
+      "id": "SOC",
+      "nume": "Structura si organizarea calculatoarelor"
+    },
+    {
+      "id": "MS",
+      "nume": "Modelare si simulare"
+    },
+    {
+      "id": "PI",
+      "nume": "Prelucrarea imaginilor"
+    },
+    {
+      "id": "APD",
+      "nume": "Achizitia si prelucrarea datelor"
     },
     {
       "id": "RC",
-      "nume": "Retele de Calculatoare"
+      "nume": "Retele de calculatoare"
     },
     {
-      "id": "SO",
-      "nume": "Sisteme de Operare"
+      "id": "BD",
+      "nume": "Baze de date"
     },
     {
-      "id": "SE",
-      "nume": "Sisteme Embedded"
+      "id": "TSC",
+      "nume": "Testarea sistemelor de calcul"
     },
     {
-      "id": "IP",
-      "nume": "Ingineria Programarii"
+      "id": "IA",
+      "nume": "Inteligenta artificiala"
+    },
+    {
+      "id": "APD4",
+      "nume": "Algoritmi paraleli si distribuiti"
+    },
+    {
+      "id": "EP",
+      "nume": "Evaluarea performantelor"
+    },
+    {
+      "id": "POS",
+      "nume": "Programare orientata pe servicii"
+    },
+    {
+      "id": "PDM",
+      "nume": "Programarea dispozitivelor mobile"
+    },
+    {
+      "id": "VD",
+      "nume": "Vizualizarea datelor"
+    },
+    {
+      "id": "PAW",
+      "nume": "Proiectarea aplicatiilor web"
+    },
+    {
+      "id": "PIU",
+      "nume": "Proiectarea interfetelor utilizator"
+    },
+    {
+      "id": "EAAD",
+      "nume": "Educatie antreprenoriala - Afaceri digitale"
+    },
+    {
+      "id": "STR",
+      "nume": "Sisteme de timp real"
+    },
+    {
+      "id": "SHR",
+      "nume": "Structuri hardware reconfigurabile"
+    },
+    {
+      "id": "SI",
+      "nume": "Sisteme incorporate"
+    },
+    {
+      "id": "SM4",
+      "nume": "Structuri multiprocesor"
+    },
+    {
+      "id": "MPS",
+      "nume": "Managementul proiectelor software"
     }
   ],
   "activitati": [
     {
       "id": "ACT01",
-      "materie": "IA",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "BI",
       "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P1",
+      "profesor": "P_TD",
       "participanti": [
-        "A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT02",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "PC",
       "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_ES",
       "participanti": [
-        "A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT03",
-      "materie": "RC",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "ENG",
       "tip": "curs",
-      "frecventa": "saptamanal",
-      "profesor": "P5",
+      "frecventa": "par",
+      "profesor": "P_DP",
       "participanti": [
-        "A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT04",
-      "materie": "SO",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "AM",
       "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P3",
+      "profesor": "P_RS",
       "participanti": [
-        "A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT05",
-      "materie": "SE",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "FIZ",
       "tip": "curs",
-      "frecventa": "par",
-      "profesor": "P6",
+      "frecventa": "saptamanal",
+      "profesor": "P_BC",
       "participanti": [
-        "A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT06",
-      "materie": "IP",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "ALG",
       "tip": "curs",
-      "frecventa": "impar",
-      "profesor": "P1",
+      "frecventa": "saptamanal",
+      "profesor": "P_MR",
       "participanti": [
-        "A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT07",
-      "materie": "IA",
-      "tip": "laborator",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "CM1",
+      "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P3",
+      "profesor": "P_RS",
       "participanti": [
-        "1301A"
+        "1101A",
+        "1101B",
+        "1102A",
+        "1102B",
+        "1103A",
+        "1103B"
       ]
     },
     {
       "id": "ACT08",
-      "materie": "IA",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P3",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "FIZ",
+      "tip": "seminar",
+      "frecventa": "par",
+      "profesor": "P_BC",
       "participanti": [
-        "1301A"
+        "1101A",
+        "1101B"
       ]
     },
     {
       "id": "ACT09",
-      "materie": "IA",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P4",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "FIZ",
+      "tip": "seminar",
+      "frecventa": "impar",
+      "profesor": "P_BC",
       "participanti": [
-        "1302A"
+        "1102A",
+        "1102B"
       ]
     },
     {
       "id": "ACT10",
-      "materie": "IA",
-      "tip": "laborator",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "ALG",
+      "tip": "seminar",
       "frecventa": "saptamanal",
-      "profesor": "P4",
+      "profesor": "P_MR",
       "participanti": [
-        "1302A_2"
+        "1102A",
+        "1102B"
       ]
     },
     {
       "id": "ACT11",
-      "materie": "IA",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P4",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "EFS",
+      "tip": "seminar",
+      "frecventa": "par",
+      "profesor": "P_DP",
       "participanti": [
-        "1303A"
+        "1101A"
       ]
     },
     {
       "id": "ACT12",
-      "materie": "IA",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P4",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "EFS",
+      "tip": "seminar",
+      "frecventa": "impar",
+      "profesor": "P_DP",
       "participanti": [
-        "1303A"
+        "1101B"
       ]
     },
     {
       "id": "ACT13",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "PC",
       "tip": "laborator",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_ES",
       "participanti": [
-        "1301A"
+        "1101A"
       ]
     },
     {
       "id": "ACT14",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "BI",
       "tip": "laborator",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_TD",
       "participanti": [
-        "1301A"
+        "1101B"
       ]
     },
     {
       "id": "ACT15",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "FIZ",
       "tip": "laborator",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_BC",
       "participanti": [
-        "1302A"
+        "1102A"
       ]
     },
     {
       "id": "ACT16",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "PC",
       "tip": "laborator",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_ES",
       "participanti": [
-        "1302A"
+        "1102B"
       ]
     },
     {
       "id": "ACT17",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "BI",
       "tip": "laborator",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_TD",
       "participanti": [
-        "1303A"
+        "1103A"
       ]
     },
     {
       "id": "ACT18",
-      "materie": "BD",
+      "an_studiu": 1,
+      "serie": "A",
+      "materie": "PC",
       "tip": "laborator",
       "frecventa": "saptamanal",
-      "profesor": "P2",
+      "profesor": "P_ES",
       "participanti": [
-        "1303A"
+        "1103B"
       ]
     },
     {
       "id": "ACT19",
-      "materie": "RC",
-      "tip": "seminar",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "AM",
+      "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P5",
+      "profesor": "P_RS",
       "participanti": [
-        "1301A",
-        "1301A"
+        "1104A",
+        "1104B",
+        "1105A",
+        "1105B",
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT20",
-      "materie": "RC",
-      "tip": "seminar",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "PC",
+      "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P5",
+      "profesor": "P_ES",
       "participanti": [
-        "1302A",
-        "1302A"
+        "1104A",
+        "1104B",
+        "1105A",
+        "1105B",
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT21",
-      "materie": "RC",
-      "tip": "seminar",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "FIZ",
+      "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P5",
+      "profesor": "P_BC",
       "participanti": [
-        "1303A",
-        "1303A"
+        "1104A",
+        "1104B",
+        "1105A",
+        "1105B",
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT22",
-      "materie": "SO",
-      "tip": "laborator",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "ALG",
+      "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P1",
+      "profesor": "P_MR",
       "participanti": [
-        "1301A"
+        "1104A",
+        "1104B",
+        "1105A",
+        "1105B",
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT23",
-      "materie": "SO",
-      "tip": "laborator",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "BI",
+      "tip": "curs",
       "frecventa": "saptamanal",
-      "profesor": "P1",
+      "profesor": "P_TD",
       "participanti": [
-        "1301A"
+        "1104A",
+        "1104B",
+        "1105A",
+        "1105B",
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT24",
-      "materie": "SO",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P3",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "ENG",
+      "tip": "curs",
+      "frecventa": "impar",
+      "profesor": "P_DP",
       "participanti": [
-        "1302A_1"
+        "1104A",
+        "1104B",
+        "1105A",
+        "1105B",
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT25",
-      "materie": "SO",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P3",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "FIZ",
+      "tip": "seminar",
+      "frecventa": "impar",
+      "profesor": "P_BC",
       "participanti": [
-        "1302A_2"
+        "1104A",
+        "1104B"
       ]
     },
     {
       "id": "ACT26",
-      "materie": "SO",
-      "tip": "laborator",
-      "frecventa": "saptamanal",
-      "profesor": "P3",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "FIZ",
+      "tip": "seminar",
+      "frecventa": "par",
+      "profesor": "P_BC",
       "participanti": [
-        "1303A_1"
+        "1105A",
+        "1105B"
       ]
     },
     {
       "id": "ACT27",
-      "materie": "SO",
-      "tip": "laborator",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "ALG",
+      "tip": "seminar",
       "frecventa": "saptamanal",
-      "profesor": "P3",
+      "profesor": "P_MR",
       "participanti": [
-        "1303A_2"
+        "1106A",
+        "1106B"
       ]
     },
     {
       "id": "ACT28",
-      "materie": "SE",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "PC",
       "tip": "laborator",
-      "frecventa": "par",
-      "profesor": "P6",
+      "frecventa": "saptamanal",
+      "profesor": "P_ES",
       "participanti": [
-        "1301A_1"
+        "1104A"
       ]
     },
     {
       "id": "ACT29",
-      "materie": "SE",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "FIZ",
       "tip": "laborator",
-      "frecventa": "par",
-      "profesor": "P6",
+      "frecventa": "saptamanal",
+      "profesor": "P_BC",
       "participanti": [
-        "1301A"
+        "1105A"
       ]
     },
     {
       "id": "ACT30",
-      "materie": "SE",
+      "an_studiu": 1,
+      "serie": "B",
+      "materie": "BI",
       "tip": "laborator",
-      "frecventa": "par",
-      "profesor": "P6",
+      "frecventa": "saptamanal",
+      "profesor": "P_TD",
       "participanti": [
-        "1302A"
+        "1106A"
       ]
     },
     {
       "id": "ACT31",
-      "materie": "SE",
-      "tip": "laborator",
-      "frecventa": "par",
-      "profesor": "P6",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "POO",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_RL",
       "participanti": [
-        "1302A"
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
       ]
     },
     {
       "id": "ACT32",
-      "materie": "SE",
-      "tip": "laborator",
-      "frecventa": "par",
-      "profesor": "P6",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "TS",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_MK",
       "participanti": [
-        "1303A"
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
       ]
     },
     {
       "id": "ACT33",
-      "materie": "SE",
-      "tip": "laborator",
-      "frecventa": "par",
-      "profesor": "P6",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "DEEA",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_LT",
       "participanti": [
-        "1303A"
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
       ]
     },
     {
       "id": "ACT34",
-      "materie": "IP",
-      "tip": "seminar",
-      "frecventa": "impar",
-      "profesor": "P4",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "SPD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_CD",
       "participanti": [
-        "1301A",
-        "1301A"
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
       ]
     },
     {
       "id": "ACT35",
-      "materie": "IP",
-      "tip": "seminar",
-      "frecventa": "impar",
-      "profesor": "P4",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "PLA",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_GV",
       "participanti": [
-        "1302A",
-        "1302A"
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
       ]
     },
     {
       "id": "ACT36",
-      "materie": "IP",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "ED",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_NC",
+      "participanti": [
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
+      ]
+    },
+    {
+      "id": "ACT37",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "ENG",
+      "tip": "curs",
+      "frecventa": "par",
+      "profesor": "P_DP",
+      "participanti": [
+        "1207A",
+        "1207B",
+        "1208A",
+        "1208B",
+        "1209A",
+        "1209B"
+      ]
+    },
+    {
+      "id": "ACT38",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "TS",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_MK",
+      "participanti": [
+        "1207B"
+      ]
+    },
+    {
+      "id": "ACT39",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "POO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_RL",
+      "participanti": [
+        "1207A"
+      ]
+    },
+    {
+      "id": "ACT40",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "PLA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_GV",
+      "participanti": [
+        "1208A"
+      ]
+    },
+    {
+      "id": "ACT41",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "DEEA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_LT",
+      "participanti": [
+        "1208B"
+      ]
+    },
+    {
+      "id": "ACT42",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "ED",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_NC",
+      "participanti": [
+        "1209A"
+      ]
+    },
+    {
+      "id": "ACT43",
+      "an_studiu": 2,
+      "serie": "A",
+      "materie": "SPD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_CD",
+      "participanti": [
+        "1209B"
+      ]
+    },
+    {
+      "id": "ACT44",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "PLA",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_GV",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT45",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "DEEA",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_LT",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT46",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "ED",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_NC",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT47",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "TS",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_MK",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT48",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "POO",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PH",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT49",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "SPD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PH",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT50",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "ENG",
+      "tip": "curs",
+      "frecventa": "impar",
+      "profesor": "P_DP",
+      "participanti": [
+        "1210A",
+        "1210B",
+        "1211A",
+        "1211B",
+        "1212A",
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT51",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "TS",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_MK",
+      "participanti": [
+        "1211B"
+      ]
+    },
+    {
+      "id": "ACT52",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "ED",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_NC",
+      "participanti": [
+        "1210A"
+      ]
+    },
+    {
+      "id": "ACT53",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "SPD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_CD",
+      "participanti": [
+        "1210B"
+      ]
+    },
+    {
+      "id": "ACT54",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "DEEA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_LT",
+      "participanti": [
+        "1212A"
+      ]
+    },
+    {
+      "id": "ACT55",
+      "an_studiu": 2,
+      "serie": "B",
+      "materie": "ED",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_NC",
+      "participanti": [
+        "1212B"
+      ]
+    },
+    {
+      "id": "ACT56",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "APD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_RL",
+      "participanti": [
+        "1306A",
+        "1306B",
+        "1307A",
+        "1307B",
+        "1308A",
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT57",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "RC",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_NB",
+      "participanti": [
+        "1306A",
+        "1306B",
+        "1307A",
+        "1307B",
+        "1308A",
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT58",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "SOC",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_AB",
+      "participanti": [
+        "1306A",
+        "1306B",
+        "1307A",
+        "1307B",
+        "1308A",
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT59",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "PI",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_VM",
+      "participanti": [
+        "1306A",
+        "1306B",
+        "1307A",
+        "1307B",
+        "1308A",
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT60",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "MS",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1306A",
+        "1306B",
+        "1307A",
+        "1307B",
+        "1308A",
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT61",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "BD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_CMi",
+      "participanti": [
+        "1306A",
+        "1306B",
+        "1307A",
+        "1307B",
+        "1308A",
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT62",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_CMi",
+      "participanti": [
+        "1306B"
+      ]
+    },
+    {
+      "id": "ACT63",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "PI",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_VM",
+      "participanti": [
+        "1307A"
+      ]
+    },
+    {
+      "id": "ACT64",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "SOC",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_AB",
+      "participanti": [
+        "1307B"
+      ]
+    },
+    {
+      "id": "ACT65",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "APD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_RL",
+      "participanti": [
+        "1308B"
+      ]
+    },
+    {
+      "id": "ACT66",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "MS",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1306B"
+      ]
+    },
+    {
+      "id": "ACT67",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_CMi",
+      "participanti": [
+        "1307A"
+      ]
+    },
+    {
+      "id": "ACT68",
+      "an_studiu": 3,
+      "serie": "A",
+      "materie": "RC",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_NB",
+      "participanti": [
+        "1308A"
+      ]
+    },
+    {
+      "id": "ACT69",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "SOC",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_AB",
+      "participanti": [
+        "1309A",
+        "1309B",
+        "1310A",
+        "1310B",
+        "1311A",
+        "1311B"
+      ]
+    },
+    {
+      "id": "ACT70",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "MS",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1309A",
+        "1309B",
+        "1310A",
+        "1310B",
+        "1311A",
+        "1311B"
+      ]
+    },
+    {
+      "id": "ACT71",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "PI",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_SCa",
+      "participanti": [
+        "1309A",
+        "1309B",
+        "1310A",
+        "1310B",
+        "1311A",
+        "1311B"
+      ]
+    },
+    {
+      "id": "ACT72",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "BD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_CB",
+      "participanti": [
+        "1309A",
+        "1309B",
+        "1310A",
+        "1310B",
+        "1311A",
+        "1311B"
+      ]
+    },
+    {
+      "id": "ACT73",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "RC",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_NB",
+      "participanti": [
+        "1309A",
+        "1309B",
+        "1310A",
+        "1310B",
+        "1311A",
+        "1311B"
+      ]
+    },
+    {
+      "id": "ACT74",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "APD",
       "tip": "seminar",
       "frecventa": "impar",
-      "profesor": "P4",
+      "profesor": "P_RL",
       "participanti": [
-        "1303A",
-        "1303A"
+        "1309A",
+        "1309B"
+      ]
+    },
+    {
+      "id": "ACT75",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "APD",
+      "tip": "seminar",
+      "frecventa": "par",
+      "profesor": "P_RL",
+      "participanti": [
+        "1310A",
+        "1310B"
+      ]
+    },
+    {
+      "id": "ACT76",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_CB",
+      "participanti": [
+        "1309A"
+      ]
+    },
+    {
+      "id": "ACT77",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "SOC",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_AB",
+      "participanti": [
+        "1310A"
+      ]
+    },
+    {
+      "id": "ACT78",
+      "an_studiu": 3,
+      "serie": "B",
+      "materie": "PI",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_SCa",
+      "participanti": [
+        "1311B"
+      ]
+    },
+    {
+      "id": "ACT79",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "TSC",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT80",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "IA",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_FL",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT81",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "APD4",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_AArc",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT82",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "STR",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT83",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "SHR",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_AArc",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT84",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "SI",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_FP",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT85",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "SM4",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_ASt",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT86",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "EAAD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_CCi",
+      "participanti": [
+        "1406A",
+        "1406B",
+        "1407A",
+        "1407B",
+        "1408A",
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT87",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "TSC",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1406A"
+      ]
+    },
+    {
+      "id": "ACT88",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "STR",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_PCa",
+      "participanti": [
+        "1406A"
+      ]
+    },
+    {
+      "id": "ACT89",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_FL",
+      "participanti": [
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT90",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "APD4",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_AArc",
+      "participanti": [
+        "1408B"
+      ]
+    },
+    {
+      "id": "ACT91",
+      "an_studiu": 4,
+      "serie": "A",
+      "materie": "SM4",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_ASt",
+      "participanti": [
+        "1407A"
+      ]
+    },
+    {
+      "id": "ACT92",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "EP",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_TD",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT93",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "POS",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_AArc",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT94",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "PDM",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_ES",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT95",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "VD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_PH",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT96",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "PAW",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_AAlex",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT97",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "PIU",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_MG",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT98",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "MPS",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P_CCi",
+      "participanti": [
+        "1409A",
+        "1409B",
+        "1410A",
+        "1410B",
+        "1411A",
+        "1411B"
+      ]
+    },
+    {
+      "id": "ACT99",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "POS",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_AArc",
+      "participanti": [
+        "1409A"
+      ]
+    },
+    {
+      "id": "ACT100",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_FL",
+      "participanti": [
+        "1410B"
+      ]
+    },
+    {
+      "id": "ACT101",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "APD4",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P_AArc",
+      "participanti": [
+        "1411A"
+      ]
+    },
+    {
+      "id": "ACT102",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "EP",
+      "tip": "laborator",
+      "frecventa": "impar",
+      "profesor": "P_TD",
+      "participanti": [
+        "1410A"
+      ]
+    },
+    {
+      "id": "ACT103",
+      "an_studiu": 4,
+      "serie": "B",
+      "materie": "EP",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P_TD",
+      "participanti": [
+        "1411B"
       ]
     }
   ]
