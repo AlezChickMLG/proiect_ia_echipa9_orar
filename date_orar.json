@@ -1,0 +1,492 @@
+{
+  "zile": [
+    "Luni",
+    "Marti",
+    "Miercuri",
+    "Joi",
+    "Vineri"
+  ],
+  "intervale_orare": [
+    "08:00-10:00",
+    "10:00-12:00",
+    "12:00-14:00",
+    "14:00-16:00",
+    "16:00-18:00",
+    "18:00-20:00"
+  ],
+  "ani_studiu": [ 3 ],
+  "serie": [
+    {
+      "id": "A",
+      "grupe": [
+        {
+          "id": "1301",
+          "semigrupe": [
+            "1301A",
+            "1301B"
+          ],
+          "nr_studenti": 28
+        },
+        {
+          "id": "1302",
+          "semigrupe": [
+            "1302B",
+            "1302A"
+          ],
+          "nr_studenti": 26
+        },
+        {
+          "id": "1303",
+          "semigrupe": [
+            "1303A",
+            "1303B"
+          ],
+          "nr_studenti": 27
+        }
+      ]
+    }
+  ]
+
+  "sali": [
+    {
+      "id": "AC01",
+      "tip": "curs"
+    },
+    {
+      "id": "AC02",
+      "tip": "curs"
+    },
+    {
+      "id": "C201",
+      "tip": "laborator"
+    },
+    {
+      "id": "C202",
+      "tip": "laborator"
+    },
+    {
+      "id": "C305",
+      "tip": "seminar"
+    }
+  ],
+  "profesori": [
+    {
+      "id": "P1",
+      "nume": "Prof. Dr. Ing. Popescu Ion"
+    },
+    {
+      "id": "P2",
+      "nume": "Conf. Dr. Ing. Ionescu Maria"
+    },
+    {
+      "id": "P3",
+      "nume": "S.l. Dr. Ing. Georgescu Andrei"
+    },
+    {
+      "id": "P4",
+      "nume": "Asist. Drd. Ing. Vasilescu Elena"
+    },
+    {
+      "id": "P5",
+      "nume": "Conf. Dr. Ing. Dumitrescu Vlad"
+    },
+    {
+      "id": "P6",
+      "nume": "S.l. Dr. Ing. Marin Cristian"
+    }
+  ],
+  "materii": [
+    {
+      "id": "IA",
+      "nume": "Inteligenta Artificiala"
+    },
+    {
+      "id": "BD",
+      "nume": "Baze de Date"
+    },
+    {
+      "id": "RC",
+      "nume": "Retele de Calculatoare"
+    },
+    {
+      "id": "SO",
+      "nume": "Sisteme de Operare"
+    },
+    {
+      "id": "SE",
+      "nume": "Sisteme Embedded"
+    },
+    {
+      "id": "IP",
+      "nume": "Ingineria Programarii"
+    }
+  ],
+  "activitati": [
+    {
+      "id": "ACT01",
+      "materie": "IA",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P1",
+      "participanti": [
+        "A"
+      ]
+    },
+    {
+      "id": "ACT02",
+      "materie": "BD",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "A"
+      ]
+    },
+    {
+      "id": "ACT03",
+      "materie": "RC",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P5",
+      "participanti": [
+        "A"
+      ]
+    },
+    {
+      "id": "ACT04",
+      "materie": "SO",
+      "tip": "curs",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "A"
+      ]
+    },
+    {
+      "id": "ACT05",
+      "materie": "SE",
+      "tip": "curs",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "A"
+      ]
+    },
+    {
+      "id": "ACT06",
+      "materie": "IP",
+      "tip": "curs",
+      "frecventa": "impar",
+      "profesor": "P1",
+      "participanti": [
+        "A"
+      ]
+    },
+    {
+      "id": "ACT07",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT08",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT09",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P4",
+      "participanti": [
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT10",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P4",
+      "participanti": [
+        "1302A_2"
+      ]
+    },
+    {
+      "id": "ACT11",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P4",
+      "participanti": [
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT12",
+      "materie": "IA",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P4",
+      "participanti": [
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT13",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT14",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT15",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT16",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT17",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT18",
+      "materie": "BD",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P2",
+      "participanti": [
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT19",
+      "materie": "RC",
+      "tip": "seminar",
+      "frecventa": "saptamanal",
+      "profesor": "P5",
+      "participanti": [
+        "1301A",
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT20",
+      "materie": "RC",
+      "tip": "seminar",
+      "frecventa": "saptamanal",
+      "profesor": "P5",
+      "participanti": [
+        "1302A",
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT21",
+      "materie": "RC",
+      "tip": "seminar",
+      "frecventa": "saptamanal",
+      "profesor": "P5",
+      "participanti": [
+        "1303A",
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT22",
+      "materie": "SO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P1",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT23",
+      "materie": "SO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P1",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT24",
+      "materie": "SO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "1302A_1"
+      ]
+    },
+    {
+      "id": "ACT25",
+      "materie": "SO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "1302A_2"
+      ]
+    },
+    {
+      "id": "ACT26",
+      "materie": "SO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "1303A_1"
+      ]
+    },
+    {
+      "id": "ACT27",
+      "materie": "SO",
+      "tip": "laborator",
+      "frecventa": "saptamanal",
+      "profesor": "P3",
+      "participanti": [
+        "1303A_2"
+      ]
+    },
+    {
+      "id": "ACT28",
+      "materie": "SE",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "1301A_1"
+      ]
+    },
+    {
+      "id": "ACT29",
+      "materie": "SE",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT30",
+      "materie": "SE",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT31",
+      "materie": "SE",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT32",
+      "materie": "SE",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT33",
+      "materie": "SE",
+      "tip": "laborator",
+      "frecventa": "par",
+      "profesor": "P6",
+      "participanti": [
+        "1303A"
+      ]
+    },
+    {
+      "id": "ACT34",
+      "materie": "IP",
+      "tip": "seminar",
+      "frecventa": "impar",
+      "profesor": "P4",
+      "participanti": [
+        "1301A",
+        "1301A"
+      ]
+    },
+    {
+      "id": "ACT35",
+      "materie": "IP",
+      "tip": "seminar",
+      "frecventa": "impar",
+      "profesor": "P4",
+      "participanti": [
+        "1302A",
+        "1302A"
+      ]
+    },
+    {
+      "id": "ACT36",
+      "materie": "IP",
+      "tip": "seminar",
+      "frecventa": "impar",
+      "profesor": "P4",
+      "participanti": [
+        "1303A",
+        "1303A"
+      ]
+    }
+  ]
+}
