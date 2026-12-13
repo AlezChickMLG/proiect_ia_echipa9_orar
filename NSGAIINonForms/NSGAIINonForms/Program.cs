@@ -22,7 +22,12 @@ namespace Main
             int noOfGenerations = 300;
             Population solution = evolutionaryAlgorithm.Compute(noOfGenerations);
 
-            solution.PrintParetoFront();
+            Population pareto = solution.FastNonDominatedSort().First();
+            for (int index = 0; index < 10; index++)
+            {
+                pareto.Chromosomes[index].Print(dateOrar);
+                Console.WriteLine();
+            }
         }
     }
 }

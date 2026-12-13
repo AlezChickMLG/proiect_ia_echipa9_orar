@@ -162,5 +162,41 @@ namespace NSGAIINonForms.Algorithm
         {
             Fitness = (Fitness.StudentObjective, teacherObjective);
         }
+
+        // Afiseaza orarul codificat de cromozom, grupat pe ani de studiu;
+        // in fiecare an, activitatile sunt in ordine cronologica (zi, apoi interval).
+        public void Print(DateOrar date)
+        {
+            Console.WriteLine($"Fitness: studenti = {Fitness.StudentObjective}, profesori = {Fitness.Teacherobjective}, conflicte = {NoOfConflicts}");
+
+            var activitiesByYear = Enumerable.Range(0, Genes.Count)
+                .GroupBy(index => date.Activitati[index].AnStudiu)
+                .OrderBy(group => group.Key);
+
+            foreach (var year in activitiesByYear)
+            {
+                Console.WriteLine();
+                Console.WriteLine($"=== Anul {year.Key} ({year.Count()} activitati) ===");
+                Console.WriteLine($"{"Zi",-8} | {"Interval",-11} | {"Frecventa",-10} | {"Activitate",-10} | {"Materie",-8} | {"Tip",-9} | {"Profesor",-8} | {"Participanti",-12} | {"Sala",-12}");
+                Console.WriteLine(new string('-', 115));
+
+                IEnumerable<int> ordered = year
+                    .OrderBy(index => date.Zile.IndexOf(Genes[index].Slot.Zi))
+                    .ThenBy(index => date.IntervaleOrare.IndexOf(Genes[index].Slot.IntervalOrar));
+
+                foreach (int index in ordered)
+                {
+                    Activitate activity = date.Activitati[index];
+                    Gene gene = Genes[index];
+
+                    // cursurile au toata seria (6 semigrupe): afisam seria in loc de lista completa
+                    string participants = activity.Participanti.Count > 2
+                        ? $"seria {activity.AnStudiu}{activity.Serie}"
+                        : string.Join(",", activity.Participanti);
+
+                    Console.WriteLine($"{gene.Slot.Zi,-8} | {gene.Slot.IntervalOrar,-11} | {gene.Frecventa,-10} | {activity.Id,-10} | {activity.Materie,-8} | {activity.Tip,-9} | {activity.Profesor,-8} | {participants,-12} | {gene.Sala.Id,-12}");
+                }
+            }
+        }
     }
 }   
