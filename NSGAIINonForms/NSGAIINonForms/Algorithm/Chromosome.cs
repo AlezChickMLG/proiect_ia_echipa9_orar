@@ -63,7 +63,7 @@ namespace NSGAIINonForms.Algorithm
             (int noOfStudentWindows, int noOfStudentConflicts) = date.GetSemigroups()
                 .Aggregate((0, 0), (acc, semigroup) =>
                     {
-                        var result = CalculateEntityWindowsAndConflicts(date, activityIndex => date.Activitati[activityIndex].Participanti.Contains(semigroup));
+                        var result = CalculateEntityWindowAndConflicts(date, activityIndex => date.Activitati[activityIndex].Participanti.Contains(semigroup));
                         return (acc.Item1 + result.Item1, acc.Item2 + result.Item2);
                     }
                 );
@@ -71,7 +71,7 @@ namespace NSGAIINonForms.Algorithm
             (int noOfTeacherWindows, int noOfTeacherConflicts) = date.Profesori
                 .Aggregate((0, 0), (acc, teacher) =>
                     {
-                        var result = CalculateEntityWindowsAndConflicts(date, activityIndex => date.Activitati[activityIndex].Profesor == teacher.Id);
+                        var result = CalculateEntityWindowAndConflicts(date, activityIndex => date.Activitati[activityIndex].Profesor == teacher.Id);
                         return (acc.Item1 + result.Item1, acc.Item2 + result.Item2);
                     }
                 );
@@ -104,7 +104,7 @@ namespace NSGAIINonForms.Algorithm
             return noOfConflicts;
         }
 
-        private (int, int) CalculateEntityWindowsAndConflicts(DateOrar date, Func<int, bool> participationCondition)
+        private (int, int) CalculateEntityWindowAndConflicts(DateOrar date, Func<int, bool> participationCondition)
         {
             int totalFitness = 0;
             int totalConflicts = 0;
@@ -121,6 +121,16 @@ namespace NSGAIINonForms.Algorithm
             }
 
             return (totalFitness, totalConflicts);
+        }
+
+        public void AssignStudentObjective(double studentObjective)
+        {
+            Fitness = (studentObjective, Fitness.Teacherobjective);
+        }
+
+        public void AssignTeacherObjective(double teacherObjective)
+        {
+            Fitness = (Fitness.StudentObjective, teacherObjective);
         }
     }
 }   

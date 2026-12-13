@@ -47,7 +47,6 @@ namespace OrarNsga2
         }
 
         // Numarul de ferestre dintr-o lista de sloturi ocupate de O SINGURA entitate (semigrupa sau profesor)
-        // intr-O SINGURA saptamana (para sau impara).
         // Pentru fiecare zi: ferestre = (ultimul interval ocupat - primul interval ocupat + 1) - nr intervale ocupate.
         // Slot.Zi si Slot.IntervalOrar sunt text: zilele se grupeaza dupa nume, iar ordinea intervalelor
         // se ia din pozitia lor in IntervaleOrare (nu din ordinea alfabetica a textului).
@@ -75,8 +74,6 @@ namespace OrarNsga2
 
             return ferestre;
         }
-
-        // ---------- valori aleatoare pentru gene ----------
 
         private static readonly Random _random = Random.Shared;
 

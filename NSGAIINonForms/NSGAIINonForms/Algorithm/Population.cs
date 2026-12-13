@@ -138,5 +138,62 @@ namespace NSGAIINonForms.Algorithm
 
             return fronts;
         }
+
+        public void CrowdingDistanceAssignment(List<Chromosome> front)
+        {
+            front.ForEach(chromosome => chromosome.CrowdingDistance = 0);
+            AssignStudentCrowdingDistance(front);
+            AssignTeacherCrowdingDistance(front);
+        }
+
+        private void AssignStudentCrowdingDistance(List<Chromosome> front)
+        {
+            List<Chromosome> sortedByStudentObjective = front.
+                OrderBy(chromosome =>
+                    chromosome.Fitness.StudentObjective
+                )
+                .ToList();
+
+            sortedByStudentObjective.First().CrowdingDistance = double.PositiveInfinity;
+            sortedByStudentObjective.Last().CrowdingDistance = double.PositiveInfinity;
+
+            double maxStudentFitness = sortedByStudentObjective.Last().Fitness.StudentObjective;
+            double minStudentFitness = sortedByStudentObjective.First().Fitness.StudentObjective;
+
+            if (maxStudentFitness != minStudentFitness)
+            {
+                for (int index = 1; index < sortedByStudentObjective.Count() - 1; index++)
+                {
+                    sortedByStudentObjective[index].CrowdingDistance += (sortedByStudentObjective[index + 1].Fitness.StudentObjective 
+                        - sortedByStudentObjective[index - 1].Fitness.StudentObjective)
+                        / (maxStudentFitness - minStudentFitness);
+                }
+            }
+        }
+
+        private void AssignTeacherCrowdingDistance(List<Chromosome> front)
+        {
+            List<Chromosome> sortedByTeacherObjective = front.
+                OrderBy(chromosome =>
+                    chromosome.Fitness.Teacherobjective
+                )
+                .ToList();
+
+            sortedByTeacherObjective.First().CrowdingDistance = double.PositiveInfinity;
+            sortedByTeacherObjective.Last().CrowdingDistance = double.PositiveInfinity;
+
+            double maxTeacherFitness = sortedByTeacherObjective.Last().Fitness.Teacherobjective;
+            double minTeacherFitness = sortedByTeacherObjective.First().Fitness.Teacherobjective;
+
+            if (maxTeacherFitness != minTeacherFitness)
+            {
+                for (int index = 1; index < sortedByTeacherObjective.Count() - 1; index++)
+                {
+                    sortedByTeacherObjective[index].CrowdingDistance += (sortedByTeacherObjective[index + 1].Fitness.Teacherobjective
+                        - sortedByTeacherObjective[index - 1].Fitness.Teacherobjective)
+                        / (maxTeacherFitness - minTeacherFitness);
+                }
+            }
+        }
     }
 }
