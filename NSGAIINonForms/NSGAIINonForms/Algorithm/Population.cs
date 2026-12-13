@@ -15,6 +15,8 @@ namespace NSGAIINonForms.Algorithm
         // datele sunt incarcate o singura data (in Program) si primite aici
         public DateOrar DateOrar { get; set; }
 
+        private Random _rand { get; set; } = new();
+
         // populatie initiala: populationSize cromozomi aleatori, fiecare cu ProblemSize gene
         public Population(DateOrar dateOrar, int populationSize)
         {
@@ -47,6 +49,36 @@ namespace NSGAIINonForms.Algorithm
             {
                 chromosome.Evaluate(DateOrar);
             }
+        }
+
+        public List<Chromosome> SelectParentsByRank()
+        {
+            List<Chromosome> parents = new();
+
+            for (int index = 0; index < PopulationSize; index++)
+            {
+                Chromosome firstChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
+                Chromosome secondChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
+                Chromosome chromosomeToAdd;
+
+                while (secondChromosome == firstChromosome)
+                {
+                    secondChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
+                }
+
+                if (firstChromosome.Rank != secondChromosome.Rank)
+                    chromosomeToAdd = firstChromosome.Rank < secondChromosome.Rank ? firstChromosome : secondChromosome;
+
+                else if (firstChromosome.CrowdingDistance != secondChromosome.CrowdingDistance)
+                    chromosomeToAdd = firstChromosome.CrowdingDistance > secondChromosome.CrowdingDistance ? firstChromosome : secondChromosome;
+
+                else
+                    chromosomeToAdd = firstChromosome;
+
+                parents.Add(chromosomeToAdd);
+            }
+
+            return parents;
         }
 
         public List<List<Chromosome>> FastNonDominatedSort()
