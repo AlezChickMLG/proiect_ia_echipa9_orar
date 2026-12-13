@@ -1,0 +1,9 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+# fisiere generate de Visual Studio / la compilare (in orice subfolder)
+.vs/
+bin/
+obj/
+*.user
