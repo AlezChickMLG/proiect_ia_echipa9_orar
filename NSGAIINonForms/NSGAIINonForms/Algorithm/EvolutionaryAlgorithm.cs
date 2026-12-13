@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using OrarNsga2;
 
 namespace NSGAIINonForms.Algorithm
 {
@@ -8,6 +9,17 @@ namespace NSGAIINonForms.Algorithm
     {
         private Random _rand { get; set; } = new();
 
+        public DateOrar dateOrar { get; set; }
+
+        public EvolutionaryAlgorithm(DateOrar dateOrar)
+        {
+            this.dateOrar = dateOrar;
+        }
+
+        public EvolutionaryAlgorithm(string path)
+        {
+            this.dateOrar = DateOrar.IncarcaDinFisier(path);
+        }
         public void CrowdingDistanceAssignment(List<Chromosome> front)
         {
             front.ForEach(chromosome => chromosome.CrowdingDistance = 0);
@@ -15,8 +27,14 @@ namespace NSGAIINonForms.Algorithm
             AssignTeacherCrowdingDistance(front);
         }
 
+        public List<Chromosome> CrossoverAndMutation(List<Chromosome> parents, double crossoverProbability, double mutationProbability, int problemSize)
+        {
+            var crossed = Crossover(parents, crossoverProbability, problemSize);
+            return Mutation(crossed, mutationProbability);
+        }
+
         // Doua puncte de taietura generate random pentru fiecare pereche de cromozomi
-        public List<Chromosome> Crossover(List<Chromosome> parents, double crossoverProbability, int problemSize)
+        private List<Chromosome> Crossover(List<Chromosome> parents, double crossoverProbability, int problemSize)
         {
             List<Chromosome> children = new();
             for (int index = 0; index < parents.Count(); index = index + 2)
@@ -55,6 +73,27 @@ namespace NSGAIINonForms.Algorithm
             }
 
             return children;
+        }
+
+        private List<Chromosome> Mutation(List<Chromosome> parents, double mutationProbability)
+        {
+            List<Chromosome> mutated = new();
+
+            for (int index = 0; index < parents.Count(); index++) 
+            {
+                Chromosome chromosome = parents[index];
+                for (int geneIndex = 0; geneIndex < chromosome.Genes.Length; geneIndex++)
+                {
+                    if (_rand.NextDouble() < mutationProbability)
+                    {
+                        chromosome.Genes[geneIndex] = new Gene(dateOrar, geneIndex);
+                    }
+                }
+
+                mutated.Add(chromosome);
+            }
+
+            return mutated;
         }
 
         private void AssignStudentCrowdingDistance(List<Chromosome> front)
