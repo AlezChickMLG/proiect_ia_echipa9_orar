@@ -11,7 +11,7 @@ namespace NSGAIINonForms.Algorithm
 
         public int NoOfGenes { get; set; } = 0;
 
-        public (double, double) Fitness { get; set; } = (0, 0);
+        public (double StudentObjective, double Teacherobjective) Fitness { get; set; } = (0, 0);
 
         private DateOrar? date { get; set; } = null;
 
@@ -21,7 +21,7 @@ namespace NSGAIINonForms.Algorithm
 
         public int Rank { get; set; } = -1;
 
-        public int CrowdingDistance { get; set; } = -1;
+        public double CrowdingDistance { get; set; } = -1;
 
         // Copiaza genele (obiecte Gene noi), astfel incat modificarea unei gene din acest cromozom
         // (ex. la mutatie) sa nu modifice si cromozomul/parintele din care provine.
@@ -44,6 +44,15 @@ namespace NSGAIINonForms.Algorithm
             {
                 Genes[activityIndex] = new Gene(date, activityIndex);
             }
+        }
+
+        public bool Dominates(Chromosome chromosome)
+        {
+            return this.Fitness.StudentObjective <= chromosome.Fitness.StudentObjective &&
+                this.Fitness.Teacherobjective <= chromosome.Fitness.Teacherobjective &&
+
+                (this.Fitness.StudentObjective < chromosome.Fitness.StudentObjective ||
+                this.Fitness.Teacherobjective < chromosome.Fitness.Teacherobjective);
         }
 
         public void Evaluate(DateOrar date)

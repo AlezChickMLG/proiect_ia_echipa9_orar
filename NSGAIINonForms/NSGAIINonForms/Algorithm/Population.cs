@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace NSGAIINonForms.Algorithm
 {
@@ -48,20 +49,94 @@ namespace NSGAIINonForms.Algorithm
             }
         }
 
-        //public List<List<Chromosome> FastNonDominatedSort(DateOrar dateOrar)
-        //{
-        //    // The number of chromosomes each chromosome dominates
-        //    List<int> InferiorChromosomesOfChromosome = new();
+        public List<List<Chromosome>> FastNonDominatedSort()
+        {
+            List<List<Chromosome>> fronts = new();
+            List<Chromosome> firstFront = new();
 
-        //    // The number of chromosomes each 
-        //    List<int> 
-        //    foreach (Chromosome chromosome in Chromosomes)
-        //    {
-        //        foreach (Chromosome subChromosome in Chromosomes)
-        //        {
+            // The number of chromosomes each chromosome dominates
+            List<List<int>> inferiorChromosomesOfChromosome = new();
 
-        //        }
-        //    }
-        //}
+            // The number of chromosomes who dominate the specific chromosome
+            List<int> superiorChromosomesOfChromosome = Enumerable.Repeat(0, Chromosomes.Length).ToList();
+            
+            // Initial calculation
+            for (int chromosomeIndex = 0; chromosomeIndex < Chromosomes.Length; chromosomeIndex++)
+            {
+                List<int> inferiorChromosomes = new();
+
+                Chromosome chromosome = Chromosomes[chromosomeIndex];
+                for (int subChromosomeIndex = 0; subChromosomeIndex < Chromosomes.Length; subChromosomeIndex++)
+                {
+                    Chromosome subChromosome = Chromosomes[subChromosomeIndex];
+
+                    // If the chromosome dominates another chromosome
+                    if (chromosome.Dominates(subChromosome))
+                    {
+                        inferiorChromosomes.Add(subChromosomeIndex);
+                    }
+
+                    // If the subchromosome dominates the chromosome
+                    else if (subChromosome.Dominates(chromosome))
+                    {
+                        superiorChromosomesOfChromosome[chromosomeIndex]++;
+                    }
+                }
+
+                // Updating the inferior chromosomes list
+                inferiorChromosomesOfChromosome.Add(inferiorChromosomes);
+
+                // If no chromosome dominates the chromosome
+                if (superiorChromosomesOfChromosome[chromosomeIndex] == 0)
+                {
+                    chromosome.Rank = 1;
+                    firstFront.Add(chromosome);
+                }
+            }
+
+            fronts.Add(firstFront);
+
+            int rankIndex = 1;
+            bool isFrontPopulated = true;
+
+            while (isFrontPopulated)
+            {
+                List<Chromosome> currentFront = new();
+                List<Chromosome> previousFront = fronts[rankIndex - 1];
+
+                foreach (Chromosome chromosome in previousFront)
+                {
+                    int chromosomeIndex = Chromosomes.IndexOf(chromosome);
+                    List<int> inferiorChromosomes = inferiorChromosomesOfChromosome[chromosomeIndex];
+                    foreach (int inferiorChromosomeIndex in inferiorChromosomes)
+                    {
+                        superiorChromosomesOfChromosome[inferiorChromosomeIndex]--;
+                        
+                        // Check to see if the chromosome has no superior chromosomes not assigned to a front
+                        if (superiorChromosomesOfChromosome[inferiorChromosomeIndex] == 0)
+                        {
+                            // Add its rank
+                            Chromosomes[inferiorChromosomeIndex].Rank = rankIndex + 1;
+
+                            // Added it to the new front
+                            currentFront.Add(Chromosomes[inferiorChromosomeIndex]);
+                        }
+                    }
+                }
+
+                rankIndex++;
+                if (currentFront.Count() > 0)
+                {
+                    fronts.Add(currentFront);
+                }
+
+                else
+                {
+                    isFrontPopulated = false;
+                }
+            }
+
+            return fronts;
+        }
     }
 }
