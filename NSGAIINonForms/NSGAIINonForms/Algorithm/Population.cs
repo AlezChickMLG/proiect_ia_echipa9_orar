@@ -10,36 +10,67 @@ namespace NSGAIINonForms.Algorithm
     {
         public int PopulationSize { get; set; }
 
-        public Chromosome[] Chromosomes { get; set; }
+        public int ProblemSize { get; set; }
+
+        public List<Chromosome> Chromosomes { get; set; }
 
         // datele sunt incarcate o singura data (in Program) si primite aici
         public DateOrar DateOrar { get; set; }
 
         private Random _rand { get; set; } = new();
 
-        // populatie initiala: populationSize cromozomi aleatori, fiecare cu ProblemSize gene
+        // populatie initiala: populationSize cromozomi aleatori cu toate genele
         public Population(DateOrar dateOrar, int populationSize)
         {
             DateOrar = dateOrar;
             PopulationSize = populationSize;
-            Chromosomes = new Chromosome[populationSize];
+            ProblemSize = DateOrar.ProblemSize();
+            Chromosomes = new();
 
             for (int chromosomeIndex = 0; chromosomeIndex < populationSize; chromosomeIndex++)
             {
-                Chromosomes[chromosomeIndex] = new Chromosome(DateOrar, DateOrar.ProblemSize());
+                Chromosomes.Add(new Chromosome(DateOrar));
+            }
+        }
+        
+        // constructor care genereaza cromozomi cu gene random, cu o populatie si numar de gene stabilite
+        public Population(DateOrar dateOrar, int populationSize, int problemSize)
+        {
+            DateOrar = dateOrar;
+            PopulationSize = populationSize;
+            ProblemSize = problemSize;
+            Chromosomes = new();
+
+            for (int chromosomeIndex = 0; chromosomeIndex < populationSize; chromosomeIndex++)
+            {
+                Chromosomes.Add(new Chromosome(DateOrar, problemSize));
             }
         }
 
         // populatie din cromozomi existenti (ex. copiii sau parintii selectati)
-        public Population(DateOrar dateOrar, Chromosome[] chromosomes, int populationSize)
+        public Population(DateOrar dateOrar, List<Chromosome> chromosomes, int populationSize)
         {
             DateOrar = dateOrar;
             PopulationSize = populationSize;
-            Chromosomes = new Chromosome[populationSize];
+            ProblemSize = chromosomes.First().NoOfGenes;
+            Chromosomes = new();
                 
             for (int i = 0; i < populationSize; i++)
             {
-                Chromosomes[i] = chromosomes[i];
+                Chromosomes.Add(chromosomes[i]);
+            }
+        }
+
+        public Population(Population population)
+        {
+            DateOrar = population.DateOrar;
+            PopulationSize = population.PopulationSize;
+            ProblemSize = population.ProblemSize;
+            Chromosomes = new();
+            
+            for (int i = 0; i < population.Size(); i++)
+            {
+                Chromosomes.Add(new Chromosome(population.Chromosomes[i]));
             }
         }
 
@@ -51,11 +82,11 @@ namespace NSGAIINonForms.Algorithm
             }
         }
 
-        public List<Chromosome> SelectParentsByRankAndDistance()
+        public Population SelectParentsByRankAndDistance(int populationSize)
         {
-            List<Chromosome> parents = new();
+            Population parents = new Population(DateOrar, 0, ProblemSize);
 
-            for (int index = 0; index < PopulationSize; index++)
+            for (int index = 0; index < populationSize; index++)
             {
                 Chromosome firstChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
                 Chromosome secondChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
@@ -75,17 +106,17 @@ namespace NSGAIINonForms.Algorithm
                 else
                     chromosomeToAdd = firstChromosome;
 
-                parents.Add(chromosomeToAdd);
+                parents.Chromosomes.Add(chromosomeToAdd);
             }
 
             return parents;
         }
 
-        public List<Chromosome> SelectParentsByRank()
+        public Population SelectParentsByRank(int populationSize)
         {
-            List<Chromosome> parents = new();
+            Population parents = new Population(DateOrar, 0, ProblemSize);
 
-            for (int index = 0; index < PopulationSize; index++)
+            for (int index = 0; index < populationSize; index++)
             {
                 Chromosome firstChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
                 Chromosome secondChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
@@ -102,30 +133,30 @@ namespace NSGAIINonForms.Algorithm
                 else
                     chromosomeToAdd = firstChromosome;
 
-                parents.Add(chromosomeToAdd);
+                parents.Chromosomes.Add(chromosomeToAdd);
             }
 
             return parents;
         }
 
-        public List<List<Chromosome>> FastNonDominatedSort()
+        public List<Population> FastNonDominatedSort()
         {
-            List<List<Chromosome>> fronts = new();
-            List<Chromosome> firstFront = new();
+            List<Population> fronts = new();
+            Population firstFront = new Population(DateOrar, 0, ProblemSize);
 
             // The number of chromosomes each chromosome dominates
             List<List<int>> inferiorChromosomesOfChromosome = new();
 
             // The number of chromosomes who dominate the specific chromosome
-            List<int> superiorChromosomesOfChromosome = Enumerable.Repeat(0, Chromosomes.Length).ToList();
+            List<int> superiorChromosomesOfChromosome = Enumerable.Repeat(0, Chromosomes.Count()).ToList();
             
             // Initial calculation
-            for (int chromosomeIndex = 0; chromosomeIndex < Chromosomes.Length; chromosomeIndex++)
+            for (int chromosomeIndex = 0; chromosomeIndex < Chromosomes.Count(); chromosomeIndex++)
             {
                 List<int> inferiorChromosomes = new();
 
                 Chromosome chromosome = Chromosomes[chromosomeIndex];
-                for (int subChromosomeIndex = 0; subChromosomeIndex < Chromosomes.Length; subChromosomeIndex++)
+                for (int subChromosomeIndex = 0; subChromosomeIndex < Chromosomes.Count(); subChromosomeIndex++)
                 {
                     Chromosome subChromosome = Chromosomes[subChromosomeIndex];
 
@@ -149,7 +180,7 @@ namespace NSGAIINonForms.Algorithm
                 if (superiorChromosomesOfChromosome[chromosomeIndex] == 0)
                 {
                     chromosome.Rank = 1;
-                    firstFront.Add(chromosome);
+                    firstFront.Chromosomes.Add(chromosome);
                 }
             }
 
@@ -160,10 +191,10 @@ namespace NSGAIINonForms.Algorithm
 
             while (isFrontPopulated)
             {
-                List<Chromosome> currentFront = new();
-                List<Chromosome> previousFront = fronts[rankIndex - 1];
+                Population currentFront = new Population(DateOrar, 0, ProblemSize);
+                Population previousFront = fronts[rankIndex - 1];
 
-                foreach (Chromosome chromosome in previousFront)
+                foreach (Chromosome chromosome in previousFront.Chromosomes)
                 {
                     int chromosomeIndex = Chromosomes.IndexOf(chromosome);
                     List<int> inferiorChromosomes = inferiorChromosomesOfChromosome[chromosomeIndex];
@@ -178,13 +209,13 @@ namespace NSGAIINonForms.Algorithm
                             Chromosomes[inferiorChromosomeIndex].Rank = rankIndex + 1;
 
                             // Added it to the new front
-                            currentFront.Add(Chromosomes[inferiorChromosomeIndex]);
+                            currentFront.Chromosomes.Add(Chromosomes[inferiorChromosomeIndex]);
                         }
                     }
                 }
 
                 rankIndex++;
-                if (currentFront.Count() > 0)
+                if (currentFront.Size() > 0)
                 {
                     fronts.Add(currentFront);
                 }
@@ -198,19 +229,65 @@ namespace NSGAIINonForms.Algorithm
             return fronts;
         }
 
-        public List<Chromosome> SortByRankAndDistance()
+        public bool hasChromosome(Chromosome otherChromosome)
         {
+            var otherGenes = otherChromosome.Genes;
+
             return Chromosomes
+                .Any(chromosome =>
+                    Enumerable.Range(0, otherChromosome.Genes.Count())
+                        .All(index =>
+                        {
+                            var myGenes = chromosome.Genes;
+                            return myGenes[index].Slot.Zi == otherGenes[index].Slot.Zi &&
+                                myGenes[index].Slot.IntervalOrar == otherGenes[index].Slot.IntervalOrar &&
+                                myGenes[index].Sala.Id == otherGenes[index].Sala.Id &&
+                                myGenes[index].Frecventa == otherGenes[index].Frecventa;
+                        }
+                        )
+                );
+        }
+
+        public Population Merge(Population otherPopulation)
+        {
+            Population mergedPopulation = new Population(this);
+            foreach (Chromosome chromosome in otherPopulation.Chromosomes)
+            {
+                if (!mergedPopulation.hasChromosome(chromosome))
+                {
+                    mergedPopulation.Chromosomes.Add(chromosome);
+                    mergedPopulation.PopulationSize++;
+                }
+            }
+
+            return mergedPopulation;
+        }
+
+        public void SelfMerge(Population otherPopulation)
+        {
+            foreach (Chromosome chromosome in otherPopulation.Chromosomes)
+            {
+                if (!hasChromosome(chromosome))
+                {
+                    Chromosomes.Add(chromosome);
+                    PopulationSize++;
+                }
+            }
+        }
+
+        public void SortByRankAndDistance()
+        {
+            Chromosomes = Chromosomes
                 .OrderBy(chromosome =>
                     chromosome.Rank
-                ).ThenBy(chromosome =>
+                ).ThenByDescending(chromosome =>
                     chromosome.CrowdingDistance
                 ).ToList();
         }
 
         public int Size()
         {
-            return Chromosomes.Length;
+            return Chromosomes.Count();
         }
     }
 }

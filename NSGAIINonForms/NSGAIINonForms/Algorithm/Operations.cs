@@ -7,42 +7,59 @@ namespace NSGAIINonForms.Algorithm
 {
     public class Operations
     {
+        public double CrossoverProbability { get; set; }
+
+        public double MutationProbability { get; set; }
+
+        public int PopulationSize { get; set; }
+
+        public int ProblemSize { get; set; }
+
         private Random _rand { get; set; } = new();
         
-        public void CrowdingDistanceAssignment(List<Chromosome> front)
+        public Operations(double crossoverProbability, double mutationProbability, int populationSize, int problemSize)
         {
-            front.ForEach(chromosome => chromosome.CrowdingDistance = 0);
-            AssignStudentCrowdingDistance(front);
-            AssignTeacherCrowdingDistance(front);
+            CrossoverProbability = crossoverProbability;
+            MutationProbability = mutationProbability;
+            PopulationSize = populationSize;
+            ProblemSize = problemSize;
         }
 
-        public List<Chromosome> CrossoverAndMutation(DateOrar dateOrar, List<Chromosome> parents, double crossoverProbability, double mutationProbability, int problemSize)
+        public void CrowdingDistanceAssignment(Population front)
         {
-            var crossed = Crossover(parents, crossoverProbability, problemSize);
-            return Mutation(dateOrar, crossed, mutationProbability);
+            front.Chromosomes.ForEach(chromosome => chromosome.CrowdingDistance = 0);
+            AssignStudentCrowdingDistance(front.Chromosomes);
+            AssignTeacherCrowdingDistance(front.Chromosomes);
+        }
+
+        public Population CrossoverAndMutation(DateOrar dateOrar, Population parents)
+        {
+            Population crossed = Crossover(dateOrar, parents, CrossoverProbability);
+            return Mutation(dateOrar, crossed, MutationProbability);
         }
 
         // Doua puncte de taietura generate random pentru fiecare pereche de cromozomi
-        private List<Chromosome> Crossover(List<Chromosome> parents, double crossoverProbability, int problemSize)
+        private Population Crossover(DateOrar dateOrar, Population parents, double crossoverProbability)
         {
-            List<Chromosome> children = new();
-            for (int index = 0; index < parents.Count(); index = index + 2)
+            Population children = new Population(dateOrar, PopulationSize, ProblemSize);
+
+            for (int index = 0; index < parents.Chromosomes.Count(); index = index + 2)
             {
                 if (_rand.NextDouble() < crossoverProbability)
                 {
-                    int firstKIndex = _rand.Next(problemSize + 1);
-                    int secondKIndex = _rand.Next(problemSize + 1);
+                    int firstKIndex = _rand.Next(ProblemSize + 1);
+                    int secondKIndex = _rand.Next(ProblemSize + 1);
 
                     while (secondKIndex == firstKIndex)
                     {
-                        secondKIndex = _rand.Next(problemSize + 1);
+                        secondKIndex = _rand.Next(ProblemSize + 1);
                     }
 
                     if (firstKIndex > secondKIndex)
                         (firstKIndex, secondKIndex) = (secondKIndex, firstKIndex);
 
-                    Chromosome firstChild = new Chromosome(parents[index]);
-                    Chromosome secondChild = new Chromosome(parents[index + 1]);
+                    Chromosome firstChild = new Chromosome(parents.Chromosomes[index]);
+                    Chromosome secondChild = new Chromosome(parents.Chromosomes[index + 1]);
                     for (int geneIndex = firstKIndex; geneIndex < secondKIndex; geneIndex++)
                     {
                         Gene auxGene = firstChild.Genes[geneIndex];
@@ -50,28 +67,28 @@ namespace NSGAIINonForms.Algorithm
                         secondChild.Genes[geneIndex] = auxGene;
                     }
 
-                    children.Add(firstChild);
-                    children.Add(secondChild);
+                    children.Chromosomes.Add(firstChild);
+                    children.Chromosomes.Add(secondChild);
                 }
 
                 else
                 {
-                    children.Add(new Chromosome(parents[index]));
-                    children.Add(new Chromosome(parents[index + 1]));
+                    children.Chromosomes.Add(new Chromosome(parents.Chromosomes[index]));
+                    children.Chromosomes.Add(new Chromosome(parents.Chromosomes[index + 1]));
                 }
             }
 
             return children;
         }
 
-        private List<Chromosome> Mutation(DateOrar dateOrar, List<Chromosome> parents, double mutationProbability)
+        private Population Mutation(DateOrar dateOrar, Population parents, double mutationProbability)
         {
-            List<Chromosome> mutated = new();
+            Population mutated = new Population(dateOrar, PopulationSize, ProblemSize);
 
-            for (int index = 0; index < parents.Count(); index++)
+            for (int index = 0; index < parents.Chromosomes.Count(); index++)
             {
-                Chromosome chromosome = parents[index];
-                for (int geneIndex = 0; geneIndex < chromosome.Genes.Length; geneIndex++)
+                Chromosome chromosome = parents.Chromosomes[index];
+                for (int geneIndex = 0; geneIndex < chromosome.Genes.Count(); geneIndex++)
                 {
                     if (_rand.NextDouble() < mutationProbability)
                     {
@@ -79,7 +96,7 @@ namespace NSGAIINonForms.Algorithm
                     }
                 }
 
-                mutated.Add(chromosome);
+                mutated.Chromosomes.Add(chromosome);
             }
 
             return mutated;

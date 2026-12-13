@@ -7,13 +7,13 @@ namespace NSGAIINonForms.Algorithm
 {
     public class Chromosome
     {
-        public Gene[] Genes { get; set; }
+        public List<Gene> Genes { get; set; }
 
         public int NoOfGenes { get; set; } = 0;
 
         public (double StudentObjective, double Teacherobjective) Fitness { get; set; } = (0, 0);
 
-        private DateOrar? date { get; set; } = null;
+        private DateOrar? DateOrar { get; set; } = null;
 
         public int NoOfConflicts { get; set; } = 0;
 
@@ -28,38 +28,51 @@ namespace NSGAIINonForms.Algorithm
         public Chromosome(List<Gene> genes, int noOfGenes)
         {
             NoOfGenes = noOfGenes;
-            Genes = new Gene[noOfGenes];
+            Genes = new();
             for (int i = 0; i < noOfGenes; i++)
             {
-                Genes[i] = new Gene(genes[i]);
+                Genes.Add(new Gene(genes[i]));
             }
         }
 
         public Chromosome(Chromosome c)
         {
             NoOfGenes = c.NoOfGenes;
-            Genes = new Gene[NoOfGenes];
-            
-            //Fitness = c.Fitness;
-            //NoOfConflicts = c.NoOfConflicts;
-            //PenalizingFactor = c.PenalizingFactor;
-            //Rank = c.Rank;
-            //CrowdingDistance = c.CrowdingDistance;
+            Genes = new();
+
+            Fitness = c.Fitness;
+            NoOfConflicts = c.NoOfConflicts;
+            PenalizingFactor = c.PenalizingFactor;
+            Rank = c.Rank;
+            CrowdingDistance = c.CrowdingDistance;
 
             for (int i = 0; i < NoOfGenes; i++)
             {
-                Genes[i] = new Gene(c.Genes[i]);
+                Genes.Add(new Gene(c.Genes[i]));
             }
         }
 
+        // generarea random a unui cromozom
         public Chromosome(DateOrar dateOrar, int noOfGenes)
         {
-            date = dateOrar;
+            DateOrar = dateOrar;
             NoOfGenes = noOfGenes;
-            Genes = new Gene[noOfGenes];
+            Genes = new();
             for (int activityIndex = 0; activityIndex < noOfGenes; activityIndex++)
             {
-                Genes[activityIndex] = new Gene(date, activityIndex);
+                Genes.Add(new Gene(DateOrar, activityIndex));
+            }
+        }
+
+        // generarea random a genelor cu toate activitatile 
+        public Chromosome(DateOrar dateOrar)
+        {
+            DateOrar = dateOrar;
+            NoOfGenes = dateOrar.ProblemSize();
+            Genes = new();
+            for (int activityIndex = 0; activityIndex < NoOfGenes; activityIndex++)
+            {
+                Genes.Add(new Gene(DateOrar, activityIndex));
             }
         }
 
@@ -109,7 +122,7 @@ namespace NSGAIINonForms.Algorithm
             int noOfConflicts = 0;
             foreach (string frequency in new[] { "par", "impar"})
             {
-                List<Slot> slots = Enumerable.Range(0, this.Genes.Length)
+                List<Slot> slots = Enumerable.Range(0, this.Genes.Count())
                     .Where(index => this.Genes[index].Sala.Id == sala.Id)
                     .Where(index => this.Genes[index].Frecventa == "saptamanal" || this.Genes[index].Frecventa == frequency)
                     .Select(index => this.Genes[index].Slot)
@@ -127,7 +140,7 @@ namespace NSGAIINonForms.Algorithm
             int totalConflicts = 0;
             foreach (string frequency in new[] { "par", "impar" })
             {
-                List<Slot> slots = Enumerable.Range(0, this.Genes.Length)
+                List<Slot> slots = Enumerable.Range(0, this.Genes.Count())
                     .Where(participationCondition)
                     .Where(index => Genes[index].Frecventa == "saptamanal" || Genes[index].Frecventa == frequency)
                     .Select(index => Genes[index].Slot)
