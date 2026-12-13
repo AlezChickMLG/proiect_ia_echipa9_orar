@@ -51,7 +51,7 @@ namespace NSGAIINonForms.Algorithm
             }
         }
 
-        public List<Chromosome> SelectParentsByRank()
+        public List<Chromosome> SelectParentsByRankAndDistance()
         {
             List<Chromosome> parents = new();
 
@@ -71,6 +71,33 @@ namespace NSGAIINonForms.Algorithm
 
                 else if (firstChromosome.CrowdingDistance != secondChromosome.CrowdingDistance)
                     chromosomeToAdd = firstChromosome.CrowdingDistance > secondChromosome.CrowdingDistance ? firstChromosome : secondChromosome;
+
+                else
+                    chromosomeToAdd = firstChromosome;
+
+                parents.Add(chromosomeToAdd);
+            }
+
+            return parents;
+        }
+
+        public List<Chromosome> SelectParentsByRank()
+        {
+            List<Chromosome> parents = new();
+
+            for (int index = 0; index < PopulationSize; index++)
+            {
+                Chromosome firstChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
+                Chromosome secondChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
+                Chromosome chromosomeToAdd;
+
+                while (secondChromosome == firstChromosome)
+                {
+                    secondChromosome = Chromosomes[_rand.Next(Chromosomes.Count())];
+                }
+
+                if (firstChromosome.Rank != secondChromosome.Rank)
+                    chromosomeToAdd = firstChromosome.Rank < secondChromosome.Rank ? firstChromosome : secondChromosome;
 
                 else
                     chromosomeToAdd = firstChromosome;
@@ -169,6 +196,21 @@ namespace NSGAIINonForms.Algorithm
             }
 
             return fronts;
+        }
+
+        public List<Chromosome> SortByRankAndDistance()
+        {
+            return Chromosomes
+                .OrderBy(chromosome =>
+                    chromosome.Rank
+                ).ThenBy(chromosome =>
+                    chromosome.CrowdingDistance
+                ).ToList();
+        }
+
+        public int Size()
+        {
+            return Chromosomes.Length;
         }
     }
 }
