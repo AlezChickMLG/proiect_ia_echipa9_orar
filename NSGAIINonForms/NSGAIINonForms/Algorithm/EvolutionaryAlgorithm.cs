@@ -99,7 +99,7 @@ namespace NSGAIINonForms.Algorithm
                 {
                     Population front = fronts[frontIndex];
 
-                    // Calcuarea distantelor de aglomerare
+                    // Calcularea distantelor de aglomerare
                     Operations.CrowdingDistanceAssignment(front);
 
                     if (parents.Size() + front.Size() > PopulationSize)

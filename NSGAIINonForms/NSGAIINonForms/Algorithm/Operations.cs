@@ -41,7 +41,7 @@ namespace NSGAIINonForms.Algorithm
         // Doua puncte de taietura generate random pentru fiecare pereche de cromozomi
         private Population Crossover(DateOrar dateOrar, Population parents, double crossoverProbability)
         {
-            Population children = new Population(dateOrar, PopulationSize, ProblemSize);
+            Population children = new Population(dateOrar, 0, ProblemSize);
 
             for (int index = 0; index < parents.Chromosomes.Count(); index = index + 2)
             {
@@ -83,7 +83,7 @@ namespace NSGAIINonForms.Algorithm
 
         private Population Mutation(DateOrar dateOrar, Population parents, double mutationProbability)
         {
-            Population mutated = new Population(dateOrar, PopulationSize, ProblemSize);
+            Population mutated = new Population(dateOrar, 0, ProblemSize);
 
             for (int index = 0; index < parents.Chromosomes.Count(); index++)
             {

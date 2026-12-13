@@ -289,5 +289,46 @@ namespace NSGAIINonForms.Algorithm
         {
             return Chromosomes.Count();
         }
+
+        // Afiseaza frontul Pareto (primul front) al populatiei
+        public void PrintParetoFront()
+        {
+            Population paretoFront = FastNonDominatedSort()[0];
+
+            Console.WriteLine($"Frontul Pareto: {paretoFront.Size()} solutii (din {Size()})");
+            PrintFrontTable(paretoFront);
+        }
+
+        // Afiseaza toate solutiile, grupate pe fronturi
+        public void PrintFronts()
+        {
+            List<Population> fronts = FastNonDominatedSort();
+
+            Console.WriteLine($"Populatie: {Size()} solutii, {fronts.Count} fronturi");
+            for (int frontIndex = 0; frontIndex < fronts.Count; frontIndex++)
+            {
+                Console.WriteLine();
+                Console.WriteLine($"=== Frontul {frontIndex + 1} ({fronts[frontIndex].Size()} solutii) ===");
+                PrintFrontTable(fronts[frontIndex]);
+            }
+        }
+
+        // Tabel cu solutiile unui front, ordonate dupa ferestrele studentilor
+        private static void PrintFrontTable(Population front)
+        {
+            Console.WriteLine($"{"#",4} | {"Fer. studenti",13} | {"Fer. profesori",14} | {"Conflicte",9}");
+            Console.WriteLine(new string('-', 49));
+
+            List<Chromosome> sorted = front.Chromosomes
+                .OrderBy(chromosome => chromosome.Fitness.StudentObjective)
+                .ThenBy(chromosome => chromosome.Fitness.Teacherobjective)
+                .ToList();
+
+            for (int index = 0; index < sorted.Count; index++)
+            {
+                Chromosome chromosome = sorted[index];
+                Console.WriteLine($"{index + 1,4} | {chromosome.Fitness.StudentObjective,13} | {chromosome.Fitness.Teacherobjective,14} | {chromosome.NoOfConflicts,9}");
+            }
+        }
     }
 }
