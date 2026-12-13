@@ -6,11 +6,55 @@ namespace NSGAIINonForms.Algorithm
 {
     public class EvolutionaryAlgorithm
     {
+        private Random _rand { get; set; } = new();
+
         public void CrowdingDistanceAssignment(List<Chromosome> front)
         {
             front.ForEach(chromosome => chromosome.CrowdingDistance = 0);
             AssignStudentCrowdingDistance(front);
             AssignTeacherCrowdingDistance(front);
+        }
+
+        // Doua puncte de taietura generate random pentru fiecare pereche de cromozomi
+        public List<Chromosome> Crossover(List<Chromosome> parents, double crossoverProbability, int problemSize)
+        {
+            List<Chromosome> children = new();
+            for (int index = 0; index < parents.Count(); index = index + 2)
+            {
+                if (_rand.NextDouble() < crossoverProbability)
+                {
+                    int firstKIndex = _rand.Next(problemSize + 1);
+                    int secondKIndex = _rand.Next(problemSize + 1);
+
+                    while (secondKIndex == firstKIndex)
+                    {
+                        secondKIndex = _rand.Next(problemSize + 1);
+                    }
+
+                    if (firstKIndex > secondKIndex)
+                        (firstKIndex, secondKIndex) = (secondKIndex, firstKIndex);
+
+                    Chromosome firstChild = new Chromosome(parents[index]);
+                    Chromosome secondChild = new Chromosome(parents[index + 1]);
+                    for (int geneIndex = firstKIndex; geneIndex < secondKIndex; geneIndex++)
+                    {
+                        Gene auxGene = firstChild.Genes[geneIndex];
+                        firstChild.Genes[geneIndex] = secondChild.Genes[geneIndex];
+                        secondChild.Genes[geneIndex] = auxGene;
+                    }
+
+                    children.Add(firstChild);
+                    children.Add(secondChild);
+                }
+
+                else
+                {
+                    children.Add(new Chromosome(parents[index]));
+                    children.Add(new Chromosome(parents[index + 1]));
+                }
+            }
+
+            return children;
         }
 
         private void AssignStudentCrowdingDistance(List<Chromosome> front)

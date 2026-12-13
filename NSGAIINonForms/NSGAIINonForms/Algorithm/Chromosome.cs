@@ -35,6 +35,23 @@ namespace NSGAIINonForms.Algorithm
             }
         }
 
+        public Chromosome(Chromosome c)
+        {
+            NoOfGenes = c.NoOfGenes;
+            Genes = new Gene[NoOfGenes];
+            
+            //Fitness = c.Fitness;
+            //NoOfConflicts = c.NoOfConflicts;
+            //PenalizingFactor = c.PenalizingFactor;
+            //Rank = c.Rank;
+            //CrowdingDistance = c.CrowdingDistance;
+
+            for (int i = 0; i < NoOfGenes; i++)
+            {
+                Genes[i] = new Gene(c.Genes[i]);
+            }
+        }
+
         public Chromosome(DateOrar dateOrar, int noOfGenes)
         {
             date = dateOrar;
