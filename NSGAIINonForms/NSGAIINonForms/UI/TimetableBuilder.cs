@@ -79,7 +79,7 @@ namespace NSGAIINonForms.UI
             Dictionary<string, string> subjectNames = date.Materii
                 .ToDictionary(m => m.Id, m => string.IsNullOrWhiteSpace(m.Nume) ? m.Id : m.Nume);
 
-            // Bucket entries by (intervalIndex, dayIndex)
+            // Gruparea elementelor in functie de (intervalIndex, dayIndex)
             var buckets = new Dictionary<(int Row, int Col), List<(string Text, string Frecventa)>>();
 
             for (int i = 0; i < chromosome.Genes.Count; ++i)
@@ -121,7 +121,7 @@ namespace NSGAIINonForms.UI
 
                 string entryText = $"{subject} ({act.Tip}){freqTag}\n{detailLine}";
 
-                var key = (rowIdx, colIdx + 1); // +1 because col 0 is "Interval"
+                var key = (rowIdx, colIdx + 1); // +1 deoarece col 0 e "Interval"
                 if (!buckets.TryGetValue(key, out List<(string Text, string Frecventa)>? list))
                 {
                     list = new();
@@ -172,12 +172,12 @@ namespace NSGAIINonForms.UI
             table.Columns.Add("An", typeof(int));
             table.Columns.Add("Zi", typeof(string));
             table.Columns.Add("Interval", typeof(string));
-            table.Columns.Add("Frecvență", typeof(string));
+            table.Columns.Add("Frecventa", typeof(string));
             table.Columns.Add("Materie", typeof(string));
             table.Columns.Add("Tip", typeof(string));
             table.Columns.Add("Profesor", typeof(string));
-            table.Columns.Add("Participanți", typeof(string));
-            table.Columns.Add("Sală", typeof(string));
+            table.Columns.Add("Participanti", typeof(string));
+            table.Columns.Add("Sala", typeof(string));
 
             Dictionary<string, string> profNames = date.Profesori
                 .ToDictionary(p => p.Id, p => string.IsNullOrWhiteSpace(p.Nume) ? p.Id : p.Nume);
