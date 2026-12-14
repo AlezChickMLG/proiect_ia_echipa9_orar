@@ -64,7 +64,7 @@ namespace NSGAIINonForms.Algorithm
         }
 
         // Algoritmul in sine, cu numarul de generatii
-        public Population Compute(int noOfGenerations)
+        public Population Compute(int noOfGenerations, IProgress<int>? progress = null, CancellationToken cancellationToken = default)
         {
             // Evaluare fitness-ului si a conflictelor
             Population.Evaluate();
@@ -80,6 +80,8 @@ namespace NSGAIINonForms.Algorithm
 
             for (int generation = 0; generation < noOfGenerations; generation++)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 // Calcularea noilor functii de adaptare pentru copii
                 children.Evaluate();
 
@@ -131,6 +133,8 @@ namespace NSGAIINonForms.Algorithm
                 selected = parents.SelectParentsByRankAndDistance(PopulationSize);
                 Population = parents;
                 children = Operations.CrossoverAndMutation(DateOrar, selected);
+
+                progress?.Report(generation + 1);
             }
 
             return Population;
