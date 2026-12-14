@@ -46,35 +46,6 @@ namespace OrarNsga2
             return Activitati.Count;
         }
 
-        // Numarul de ferestre dintr-o lista de sloturi ocupate de O SINGURA entitate (semigrupa sau profesor)
-        // Pentru fiecare zi: ferestre = (ultimul interval ocupat - primul interval ocupat + 1) - nr intervale ocupate.
-        // Slot.Zi si Slot.IntervalOrar sunt text: zilele se grupeaza dupa nume, iar ordinea intervalelor
-        // se ia din pozitia lor in IntervaleOrare (nu din ordinea alfabetica a textului).
-        public int NumaraFerestre(List<Slot> slots)
-        {
-            int ferestre = 0;
-
-            foreach (var zi in slots.GroupBy(s => s.Zi))
-            {
-                // intervale distincte: daca doua activitati sunt in acelasi slot (conflict),
-                // intervalul se numara o singura data, altfel rezultatul ar putea iesi negativ
-                List<int> intervale = zi
-                    .Select(s => IntervaleOrare.IndexOf(s.IntervalOrar))
-                    .Distinct()
-                    .ToList();
-
-                if (intervale.Contains(-1))
-                    throw new ArgumentException($"Interval orar necunoscut in ziua {zi.Key}.");
-
-                int prima = intervale.Min();
-                int ultima = intervale.Max();
-
-                ferestre += (ultima - prima + 1) - intervale.Count;
-            }
-
-            return ferestre;
-        }
-
         private static readonly Random _random = Random.Shared;
 
         // salile grupate dupa tip ("curs", "seminar", "laborator"); construit la prima utilizare,

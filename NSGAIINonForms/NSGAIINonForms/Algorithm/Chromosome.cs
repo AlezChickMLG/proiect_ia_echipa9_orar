@@ -23,6 +23,12 @@ namespace NSGAIINonForms.Algorithm
 
         public double CrowdingDistance { get; set; } = -1;
 
+        private double dayPenalizingFactor { get; set; } = 0.2;
+
+        private double hourPenalizingFactor { get; set; } = 1;
+
+        private double windowPenalizationFactor { get; set; } = 2;
+
         // Copiaza genele (obiecte Gene noi), astfel incat modificarea unei gene din acest cromozom
         // (ex. la mutatie) sa nu modifice si cromozomul/parintele din care provine.
         public Chromosome(List<Gene> genes, int noOfGenes)
@@ -90,25 +96,25 @@ namespace NSGAIINonForms.Algorithm
             // Room conflicts
             int noOfRoomConflicts = date.Sali.Sum(sala => CalculateRoomConflicts(date, sala));
 
-            (int noOfStudentWindows, int noOfStudentConflicts) = date.GetSemigroups()
-                .Aggregate((0, 0), (acc, semigroup) =>
+            (double noOfStudentWindows, int noOfStudentConflicts) = date.GetSemigroups()
+                .Aggregate((0.0, 0), (acc, semigroup) =>
                     {
                         var result = CalculateEntityWindowAndConflicts(date, activityIndex => date.Activitati[activityIndex].Participanti.Contains(semigroup));
                         return (acc.Item1 + result.Item1, acc.Item2 + result.Item2);
                     }
                 );
 
-            (int noOfTeacherDays, int noOfTeacherConflicts) = date.Profesori
-                .Aggregate((0, 0), (acc, teacher) =>
+            (double noOfTeacherWindows, int noOfTeacherConflicts) = date.Profesori
+                .Aggregate((0.0, 0), (acc, teacher) =>
                 {
-                    var result = CalculateEntityDaysAndConflicts(date, activityIndex => date.Activitati[activityIndex].Profesor == teacher.Id);
+                    var result = CalculateEntityWindowAndConflicts(date, activityIndex => date.Activitati[activityIndex].Profesor == teacher.Id);
                     return (acc.Item1 + result.Item1, acc.Item2 + result.Item2);
                 }
                 );
 
             // Penalize the conflicts
             this.NoOfConflicts = noOfStudentConflicts + noOfTeacherConflicts + noOfRoomConflicts;
-            this.Fitness = (noOfStudentWindows + PenalizingFactor * NoOfConflicts, noOfTeacherDays + PenalizingFactor * NoOfConflicts);
+            this.Fitness = (noOfStudentWindows + PenalizingFactor * NoOfConflicts, noOfTeacherWindows + PenalizingFactor * NoOfConflicts);
         }
 
         private (int, int) CalculateEntityDaysAndConflicts(DateOrar date, Func<int, bool> participationCondition)
@@ -154,9 +160,9 @@ namespace NSGAIINonForms.Algorithm
             return noOfConflicts;
         }
 
-        private (int, int) CalculateEntityWindowAndConflicts(DateOrar date, Func<int, bool> participationCondition)
+        private (double, int) CalculateEntityWindowAndConflicts(DateOrar date, Func<int, bool> participationCondition)
         {
-            int totalFitness = 0;
+            double totalFitness = 0;
             int totalConflicts = 0;
             foreach (string frequency in new[] { "par", "impar" })
             {
@@ -166,21 +172,49 @@ namespace NSGAIINonForms.Algorithm
                     .Select(index => Genes[index].Slot)
                     .ToList();
 
-                totalFitness += date.NumaraFerestre(slots);
+                totalFitness += CountWindows(date, slots);
                 totalConflicts += CalculateSlotsConflicts(slots);
             }
 
             return (totalFitness, totalConflicts);
         }
 
-        public void AssignStudentObjective(double studentObjective)
+        // Numarul de ferestre dintr-o lista de sloturi ocupate de O SINGURA entitate (semigrupa sau profesor)
+        // Pentru fiecare zi: ferestre = (ultimul interval ocupat - primul interval ocupat + 1) - nr intervale ocupate.
+        // Slot.Zi si Slot.IntervalOrar sunt text: zilele se grupeaza dupa nume, iar ordinea intervalelor
+        // se ia din pozitia lor in IntervaleOrare (nu din ordinea alfabetica a textului).
+        // se ia in considerare si un factor de penalizare pentru zile: luni cea mai buna, vineri cea mai rea
+        public double CountWindows(DateOrar dateOrar, List<Slot> slots)
         {
-            Fitness = (studentObjective, Fitness.Teacherobjective);
+            double ferestre = 0;
+
+            foreach (var zi in slots.GroupBy(s => s.Zi))
+            {
+                // intervale distincte: daca doua activitati sunt in acelasi slot (conflict),
+                // intervalul se numara o singura data, altfel rezultatul ar putea iesi negativ
+                List<int> intervale = zi
+                    .Select(s => dateOrar.IntervaleOrare.IndexOf(s.IntervalOrar))
+                    .Distinct()
+                    .ToList();
+
+                if (intervale.Contains(-1))
+                    throw new ArgumentException($"Interval orar necunoscut in ziua {zi.Key}.");
+
+                int prima = intervale.Min();
+                int ultima = intervale.Max();
+
+                ferestre += ((ultima - prima + 1) - intervale.Count + 1) * windowPenalizationFactor
+                    + intervale.Sum(indexOfInterval => getPenalizationOfHour(indexOfInterval)) // penalizare pe ore
+                    + dayPenalizingFactor * dateOrar.Zile.IndexOf(zi.Key); // penalizare pe zi
+            }
+
+            return ferestre;
         }
 
-        public void AssignTeacherObjective(double teacherObjective)
+        private double getPenalizationOfHour(int indexOfInterval) 
         {
-            Fitness = (Fitness.StudentObjective, teacherObjective);
+            List<double> hourPenalizationValues = new List<double>{ 0.4, 0, 0.1, 0.2, 0.3, 0.4 };
+            return hourPenalizationValues[indexOfInterval] * hourPenalizingFactor;
         }
 
         // Afiseaza orarul codificat de cromozom, grupat pe ani de studiu;
