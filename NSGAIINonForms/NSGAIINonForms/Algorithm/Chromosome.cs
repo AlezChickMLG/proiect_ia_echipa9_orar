@@ -9,24 +9,32 @@ namespace NSGAIINonForms.Algorithm
     {
         public List<Gene> Genes { get; set; }
 
+        // Echivalent cu ProblemSize
         public int NoOfGenes { get; set; } = 0;
 
+        // Cele doua obiective contradictorii
         public (double StudentObjective, double Teacherobjective) Fitness { get; set; } = (0, 0);
 
+        // Clasa care se ocupa de incarcarea datelor din json
         private DateOrar? DateOrar { get; set; } = null;
 
         public int NoOfConflicts { get; set; } = 0;
 
+        // Factorul de penalizare al conflictelor 
         private int PenalizingFactor { get; set; } = 1000;
 
+        // Frontul din care apartine cromozomul
         public int Rank { get; set; } = -1;
 
         public double CrowdingDistance { get; set; } = -1;
 
+        // Factorul de penalizare al zilelor
         private double dayPenalizingFactor { get; set; } = 0.1;
 
+        // Factorul de penalizare al orelor
         private double hourPenalizingFactor { get; set; } = 0.5;
 
+        // Factorul de penalizare al ferestrelor
         private double windowPenalizationFactor { get; set; } = 3;
 
         // Copiaza genele (obiecte Gene noi), astfel incat modificarea unei gene din acest cromozom
@@ -91,6 +99,8 @@ namespace NSGAIINonForms.Algorithm
                 this.Fitness.Teacherobjective < chromosome.Fitness.Teacherobjective);
         }
 
+        // Evaluarea functiei de adaptare
+        // Contine cele doua obiective contradictorii: numarul de ferestre ale studentilor si numarul de ferestre ale profesorilo
         public void Evaluate(DateOrar date)
         {
             // Room conflicts
@@ -160,6 +170,7 @@ namespace NSGAIINonForms.Algorithm
             return noOfConflicts;
         }
 
+        // Calculeaza numarul de ferestre si de conflicte de activitati ale unei grupari (semigrupe sau profesori) in functie de o conditie de participare
         private (double, int) CalculateEntityWindowAndConflicts(DateOrar date, Func<int, bool> participationCondition)
         {
             double totalFitness = 0;
@@ -179,7 +190,7 @@ namespace NSGAIINonForms.Algorithm
             return (totalFitness, totalConflicts);
         }
 
-        // Numarul de ferestre dintr-o lista de sloturi ocupate de O SINGURA entitate (semigrupa sau profesor)
+        // Numarul de ferestre dintr-o lista de sloturi ocupate de o singura entitate (semigrupa sau profesor)
         // Pentru fiecare zi: ferestre = (ultimul interval ocupat - primul interval ocupat + 1) - nr intervale ocupate.
         // Slot.Zi si Slot.IntervalOrar sunt text: zilele se grupeaza dupa nume, iar ordinea intervalelor
         // se ia din pozitia lor in IntervaleOrare (nu din ordinea alfabetica a textului).
