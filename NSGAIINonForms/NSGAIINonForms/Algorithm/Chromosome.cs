@@ -98,17 +98,37 @@ namespace NSGAIINonForms.Algorithm
                     }
                 );
 
-            (int noOfTeacherWindows, int noOfTeacherConflicts) = date.Profesori
+            (int noOfTeacherDays, int noOfTeacherConflicts) = date.Profesori
                 .Aggregate((0, 0), (acc, teacher) =>
-                    {
-                        var result = CalculateEntityWindowAndConflicts(date, activityIndex => date.Activitati[activityIndex].Profesor == teacher.Id);
-                        return (acc.Item1 + result.Item1, acc.Item2 + result.Item2);
-                    }
+                {
+                    var result = CalculateEntityDaysAndConflicts(date, activityIndex => date.Activitati[activityIndex].Profesor == teacher.Id);
+                    return (acc.Item1 + result.Item1, acc.Item2 + result.Item2);
+                }
                 );
 
             // Penalize the conflicts
             this.NoOfConflicts = noOfStudentConflicts + noOfTeacherConflicts + noOfRoomConflicts;
-            this.Fitness = (noOfStudentWindows + PenalizingFactor * NoOfConflicts, noOfTeacherWindows + PenalizingFactor * NoOfConflicts);
+            this.Fitness = (noOfStudentWindows + PenalizingFactor * NoOfConflicts, noOfTeacherDays + PenalizingFactor * NoOfConflicts);
+        }
+
+        private (int, int) CalculateEntityDaysAndConflicts(DateOrar date, Func<int, bool> participationCondition)
+        {
+            int totalDays = 0;
+            int totalConflicts = 0;
+
+            foreach (string frequency in new[] { "par", "impar" })
+            {
+                List<Slot> slots = Enumerable.Range(0, this.Genes.Count)
+                    .Where(participationCondition)
+                    .Where(index => "saptamanal" == Genes[index].Frecventa || frequency == Genes[index].Frecventa)
+                    .Select(index => this.Genes[index].Slot)
+                    .ToList();
+
+                totalDays += slots.Select(slot => slot.Zi).Distinct().Count();
+                totalConflicts += CalculateSlotsConflicts(slots);
+            }
+
+            return (totalDays, totalConflicts);
         }
 
         private int CalculateSlotsConflicts(List<Slot> slots)
