@@ -30,6 +30,8 @@ namespace OrarNsga2
 
         public List<Activitate> Activitati { get; set; } = new();
 
+        public List<double> HourPenalizationValues = new List<double> { 0.4, 0, 0.1, 0.2, 0.3, 0.4 };
+
         // Deserializatorul apeleaza acest constructor cu "zile" si "intervale_orare" din JSON,
         // deci Slots se pot construi aici (restul proprietatilor sunt setate dupa constructor).
         [JsonConstructor]

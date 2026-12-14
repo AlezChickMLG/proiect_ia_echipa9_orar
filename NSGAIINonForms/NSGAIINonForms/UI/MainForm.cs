@@ -5,7 +5,7 @@ namespace NSGAIINonForms.UI
 {
     public class MainForm : Form
     {
-        private const string TeacherAxisLabel = "Zile prezenta profesori (par + impar)";
+        private const string TeacherAxisLabel = "Ferestre prezenta profesori (par + impar)";
 
         private sealed class SolutionRow
         {

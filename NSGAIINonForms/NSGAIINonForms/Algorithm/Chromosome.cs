@@ -23,11 +23,11 @@ namespace NSGAIINonForms.Algorithm
 
         public double CrowdingDistance { get; set; } = -1;
 
-        private double dayPenalizingFactor { get; set; } = 0.2;
+        private double dayPenalizingFactor { get; set; } = 0.1;
 
-        private double hourPenalizingFactor { get; set; } = 1;
+        private double hourPenalizingFactor { get; set; } = 0.5;
 
-        private double windowPenalizationFactor { get; set; } = 2;
+        private double windowPenalizationFactor { get; set; } = 3;
 
         // Copiaza genele (obiecte Gene noi), astfel incat modificarea unei gene din acest cromozom
         // (ex. la mutatie) sa nu modifice si cromozomul/parintele din care provine.
@@ -203,18 +203,18 @@ namespace NSGAIINonForms.Algorithm
                 int prima = intervale.Min();
                 int ultima = intervale.Max();
 
-                ferestre += ((ultima - prima + 1) - intervale.Count + 1) * windowPenalizationFactor
-                    + intervale.Sum(indexOfInterval => getPenalizationOfHour(indexOfInterval)) // penalizare pe ore
+                ferestre += ((ultima - prima + 1) - intervale.Count) * windowPenalizationFactor
+                    + 1
+                    + intervale.Sum(indexOfInterval => getPenalizationOfHour(dateOrar, indexOfInterval)) // penalizare pe ore
                     + dayPenalizingFactor * dateOrar.Zile.IndexOf(zi.Key); // penalizare pe zi
             }
 
             return ferestre;
         }
 
-        private double getPenalizationOfHour(int indexOfInterval) 
+        private double getPenalizationOfHour(DateOrar dateOrar, int indexOfInterval) 
         {
-            List<double> hourPenalizationValues = new List<double>{ 0.4, 0, 0.1, 0.2, 0.3, 0.4 };
-            return hourPenalizationValues[indexOfInterval] * hourPenalizingFactor;
+            return dateOrar.HourPenalizationValues[indexOfInterval] * hourPenalizingFactor;
         }
 
         // Afiseaza orarul codificat de cromozom, grupat pe ani de studiu;
