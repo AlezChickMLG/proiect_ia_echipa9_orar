@@ -9,16 +9,13 @@ namespace NSGAIINonForms.Algorithm
     {
         public List<Gene> Genes { get; set; }
 
-        // Echivalent cu ProblemSize
-        public int NoOfGenes { get; set; } = 0;
+        public int NrOfGenes { get; set; } = 0;
 
-        // Cele doua obiective contradictorii
-        public (double StudentObjective, double Teacherobjective) Fitness { get; set; } = (0, 0);
+        public (double StudentObjective, double TeacherObjective) Fitness { get; set; } = (0, 0);
 
-        // Clasa care se ocupa de incarcarea datelor din json
         private DateOrar? DateOrar { get; set; } = null;
 
-        public int NoOfConflicts { get; set; } = 0;
+        public int NrOfConflicts { get; set; } = 0;
 
         // Factorul de penalizare al conflictelor 
         private int PenalizingFactor { get; set; } = 1000;
@@ -28,20 +25,17 @@ namespace NSGAIINonForms.Algorithm
 
         public double CrowdingDistance { get; set; } = -1;
 
-        // Factorul de penalizare al zilelor
-        private double dayPenalizingFactor { get; set; } = 0.1;
+        private double DayPenalizingFactor { get; set; } = 0.1;
 
-        // Factorul de penalizare al orelor
-        private double hourPenalizingFactor { get; set; } = 0.5;
+        private double HourPenalizingFactor { get; set; } = 0.5;
 
-        // Factorul de penalizare al ferestrelor
-        private double windowPenalizationFactor { get; set; } = 3;
+        private double WindowPenalizationFactor { get; set; } = 3;
 
         // Copiaza genele (obiecte Gene noi), astfel incat modificarea unei gene din acest cromozom
-        // (ex. la mutatie) sa nu modifice si cromozomul/parintele din care provine.
+        // sa nu modifice si cromozomul/parintele din care provine.
         public Chromosome(List<Gene> genes, int noOfGenes)
         {
-            NoOfGenes = noOfGenes;
+            NrOfGenes = noOfGenes;
             Genes = new();
             for (int i = 0; i < noOfGenes; i++)
             {
@@ -51,26 +45,25 @@ namespace NSGAIINonForms.Algorithm
 
         public Chromosome(Chromosome c)
         {
-            NoOfGenes = c.NoOfGenes;
+            NrOfGenes = c.NrOfGenes;
             Genes = new();
 
             Fitness = c.Fitness;
-            NoOfConflicts = c.NoOfConflicts;
+            NrOfConflicts = c.NrOfConflicts;
             PenalizingFactor = c.PenalizingFactor;
             Rank = c.Rank;
             CrowdingDistance = c.CrowdingDistance;
 
-            for (int i = 0; i < NoOfGenes; i++)
+            for (int i = 0; i < NrOfGenes; i++)
             {
                 Genes.Add(new Gene(c.Genes[i]));
             }
         }
 
-        // generarea random a unui cromozom
         public Chromosome(DateOrar dateOrar, int noOfGenes)
         {
             DateOrar = dateOrar;
-            NoOfGenes = noOfGenes;
+            NrOfGenes = noOfGenes;
             Genes = new();
             for (int activityIndex = 0; activityIndex < noOfGenes; activityIndex++)
             {
@@ -78,13 +71,12 @@ namespace NSGAIINonForms.Algorithm
             }
         }
 
-        // generarea random a genelor cu toate activitatile 
         public Chromosome(DateOrar dateOrar)
         {
             DateOrar = dateOrar;
-            NoOfGenes = dateOrar.ProblemSize();
+            NrOfGenes = dateOrar.ProblemSize();
             Genes = new();
-            for (int activityIndex = 0; activityIndex < NoOfGenes; activityIndex++)
+            for (int activityIndex = 0; activityIndex < NrOfGenes; activityIndex++)
             {
                 Genes.Add(new Gene(DateOrar, activityIndex));
             }
@@ -93,17 +85,16 @@ namespace NSGAIINonForms.Algorithm
         public bool Dominates(Chromosome chromosome)
         {
             return this.Fitness.StudentObjective <= chromosome.Fitness.StudentObjective &&
-                this.Fitness.Teacherobjective <= chromosome.Fitness.Teacherobjective &&
+                this.Fitness.TeacherObjective <= chromosome.Fitness.TeacherObjective &&
 
                 (this.Fitness.StudentObjective < chromosome.Fitness.StudentObjective ||
-                this.Fitness.Teacherobjective < chromosome.Fitness.Teacherobjective);
+                this.Fitness.TeacherObjective < chromosome.Fitness.TeacherObjective);
         }
 
         // Evaluarea functiei de adaptare
         // Contine cele doua obiective contradictorii: numarul de ferestre ale studentilor si numarul de ferestre ale profesorilo
         public void Evaluate(DateOrar date)
         {
-            // Room conflicts
             int noOfRoomConflicts = date.Sali.Sum(sala => CalculateRoomConflicts(date, sala));
 
             (double noOfStudentWindows, int noOfStudentConflicts) = date.GetSemigroups()
@@ -122,34 +113,12 @@ namespace NSGAIINonForms.Algorithm
                 }
                 );
 
-            // Penalize the conflicts
-            this.NoOfConflicts = noOfStudentConflicts + noOfTeacherConflicts + noOfRoomConflicts;
-            this.Fitness = (noOfStudentWindows + PenalizingFactor * NoOfConflicts, noOfTeacherWindows + PenalizingFactor * NoOfConflicts);
-        }
-
-        private (int, int) CalculateEntityDaysAndConflicts(DateOrar date, Func<int, bool> participationCondition)
-        {
-            int totalDays = 0;
-            int totalConflicts = 0;
-
-            foreach (string frequency in new[] { "par", "impar" })
-            {
-                List<Slot> slots = Enumerable.Range(0, this.Genes.Count)
-                    .Where(participationCondition)
-                    .Where(index => "saptamanal" == Genes[index].Frecventa || frequency == Genes[index].Frecventa)
-                    .Select(index => this.Genes[index].Slot)
-                    .ToList();
-
-                totalDays += slots.Select(slot => slot.Zi).Distinct().Count();
-                totalConflicts += CalculateSlotsConflicts(slots);
-            }
-
-            return (totalDays, totalConflicts);
+            this.NrOfConflicts = noOfStudentConflicts + noOfTeacherConflicts + noOfRoomConflicts;
+            this.Fitness = (noOfStudentWindows + PenalizingFactor * NrOfConflicts, noOfTeacherWindows + PenalizingFactor * NrOfConflicts);
         }
 
         private int CalculateSlotsConflicts(List<Slot> slots)
         {
-            // For either a semigroup or teacher, calculate the number of conflicting slots
             return slots.Count() - slots.DistinctBy(slot => (slot.Zi, slot.IntervalOrar)).Count();
         }
 
@@ -170,7 +139,6 @@ namespace NSGAIINonForms.Algorithm
             return noOfConflicts;
         }
 
-        // Calculeaza numarul de ferestre si de conflicte de activitati ale unei grupari (semigrupe sau profesori) in functie de o conditie de participare
         private (double, int) CalculateEntityWindowAndConflicts(DateOrar date, Func<int, bool> participationCondition)
         {
             double totalFitness = 0;
@@ -214,10 +182,10 @@ namespace NSGAIINonForms.Algorithm
                 int prima = intervale.Min();
                 int ultima = intervale.Max();
 
-                ferestre += ((ultima - prima + 1) - intervale.Count) * windowPenalizationFactor
+                ferestre += ((ultima - prima + 1) - intervale.Count) * WindowPenalizationFactor
                     + 1
                     + intervale.Sum(indexOfInterval => getPenalizationOfHour(dateOrar, indexOfInterval)) // penalizare pe ore
-                    + dayPenalizingFactor * dateOrar.Zile.IndexOf(zi.Key); // penalizare pe zi
+                    + DayPenalizingFactor * dateOrar.Zile.IndexOf(zi.Key); // penalizare pe zi
             }
 
             return ferestre;
@@ -225,14 +193,14 @@ namespace NSGAIINonForms.Algorithm
 
         private double getPenalizationOfHour(DateOrar dateOrar, int indexOfInterval) 
         {
-            return dateOrar.HourPenalizationValues[indexOfInterval] * hourPenalizingFactor;
+            return dateOrar.HourPenalizationValues[indexOfInterval] * HourPenalizingFactor;
         }
 
         // Afiseaza orarul codificat de cromozom, grupat pe ani de studiu;
         // in fiecare an, activitatile sunt in ordine cronologica (zi, apoi interval).
         public void Print(DateOrar date)
         {
-            Console.WriteLine($"Fitness: studenti = {Fitness.StudentObjective}, profesori = {Fitness.Teacherobjective}, conflicte = {NoOfConflicts}");
+            Console.WriteLine($"Fitness: studenti = {Fitness.StudentObjective}, profesori = {Fitness.TeacherObjective}, conflicte = {NrOfConflicts}");
 
             var activitiesByYear = Enumerable.Range(0, Genes.Count)
                 .GroupBy(index => date.Activitati[index].AnStudiu)

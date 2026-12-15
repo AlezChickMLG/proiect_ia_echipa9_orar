@@ -131,22 +131,22 @@ namespace NSGAIINonForms.Algorithm
         {
             List<Chromosome> sortedByTeacherObjective = front.
                 OrderBy(chromosome =>
-                    chromosome.Fitness.Teacherobjective
+                    chromosome.Fitness.TeacherObjective
                 )
                 .ToList();
 
             sortedByTeacherObjective.First().CrowdingDistance = double.PositiveInfinity;
             sortedByTeacherObjective.Last().CrowdingDistance = double.PositiveInfinity;
 
-            double maxTeacherFitness = sortedByTeacherObjective.Last().Fitness.Teacherobjective;
-            double minTeacherFitness = sortedByTeacherObjective.First().Fitness.Teacherobjective;
+            double maxTeacherFitness = sortedByTeacherObjective.Last().Fitness.TeacherObjective;
+            double minTeacherFitness = sortedByTeacherObjective.First().Fitness.TeacherObjective;
 
             if (maxTeacherFitness != minTeacherFitness)
             {
                 for (int index = 1; index < sortedByTeacherObjective.Count() - 1; index++)
                 {
-                    sortedByTeacherObjective[index].CrowdingDistance += (sortedByTeacherObjective[index + 1].Fitness.Teacherobjective
-                        - sortedByTeacherObjective[index - 1].Fitness.Teacherobjective)
+                    sortedByTeacherObjective[index].CrowdingDistance += (sortedByTeacherObjective[index + 1].Fitness.TeacherObjective
+                        - sortedByTeacherObjective[index - 1].Fitness.TeacherObjective)
                         / (maxTeacherFitness - minTeacherFitness);
                 }
             }

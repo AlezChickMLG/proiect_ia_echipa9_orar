@@ -121,8 +121,8 @@ namespace NSGAIINonForms.UI
 
             double minX = visibleItems.Min(item => item.Chrom.Fitness.StudentObjective);
             double maxX = visibleItems.Max(item => item.Chrom.Fitness.StudentObjective);
-            double minY = visibleItems.Min(item => item.Chrom.Fitness.Teacherobjective);
-            double maxY = visibleItems.Max(item => item.Chrom.Fitness.Teacherobjective);
+            double minY = visibleItems.Min(item => item.Chrom.Fitness.TeacherObjective);
+            double maxY = visibleItems.Max(item => item.Chrom.Fitness.TeacherObjective);
 
             ApplyAxisPadding(ref minX, ref maxX);
             ApplyAxisPadding(ref minY, ref maxY);
@@ -134,7 +134,7 @@ namespace NSGAIINonForms.UI
             {
                 List<Chromosome> sortedFront = _fronts[f].Chromosomes
                     .OrderBy(c => c.Fitness.StudentObjective)
-                    .ThenBy(c => c.Fitness.Teacherobjective)
+                    .ThenBy(c => c.Fitness.TeacherObjective)
                     .ToList();
 
                 List<PointF> frontScreenPoints = new(sortedFront.Count);
@@ -142,7 +142,7 @@ namespace NSGAIINonForms.UI
                 {
                     PointF pt = ToScreen(
                         c.Fitness.StudentObjective,
-                        c.Fitness.Teacherobjective,
+                        c.Fitness.TeacherObjective,
                         minX,
                         maxX,
                         minY,
@@ -175,7 +175,7 @@ namespace NSGAIINonForms.UI
 
                     g.FillEllipse(fillBrush, pt.X - radius, pt.Y - radius, radius * 2f, radius * 2f);
                     g.DrawEllipse(
-                        c.NoOfConflicts > 0 ? conflictPen : whiteBorder,
+                        c.NrOfConflicts > 0 ? conflictPen : whiteBorder,
                         pt.X - radius, pt.Y - radius, radius * 2f, radius * 2f);
 
                     if (ReferenceEquals(c, _selectedChromosome))
@@ -348,8 +348,8 @@ namespace NSGAIINonForms.UI
             string info =
                 $"Front: {c.Rank}\n" +
                 $"Studenti: {c.Fitness.StudentObjective:0.##}\n" +
-                $"Profesori: {c.Fitness.Teacherobjective:0.##}\n" +
-                $"Conflicte: {c.NoOfConflicts}\n" +
+                $"Profesori: {c.Fitness.TeacherObjective:0.##}\n" +
+                $"Conflicte: {c.NrOfConflicts}\n" +
                 $"Crowding: {crowdingText}";
 
             using Font tipFont = new("Segoe UI", 8.5f);

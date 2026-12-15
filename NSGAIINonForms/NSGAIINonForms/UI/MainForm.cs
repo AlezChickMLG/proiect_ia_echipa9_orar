@@ -545,7 +545,7 @@ namespace NSGAIINonForms.UI
 
                 int paretoCount = _fronts.Count > 0 ? _fronts[0].Size() : 0;
                 int zeroConflictPareto = _fronts.Count > 0
-                    ? _fronts[0].Chromosomes.Count(c => 0 == c.NoOfConflicts)
+                    ? _fronts[0].Chromosomes.Count(c => 0 == c.NrOfConflicts)
                     : 0;
 
                 _lblStatus.Text =
@@ -556,7 +556,7 @@ namespace NSGAIINonForms.UI
                 if (_fronts.Count > 0 && _fronts[0].Chromosomes.Count > 0)
                 {
                     Chromosome best = _fronts[0].Chromosomes
-                        .OrderBy(c => c.NoOfConflicts)
+                        .OrderBy(c => c.NrOfConflicts)
                         .ThenBy(c => c.Fitness.StudentObjective)
                         .First();
                     SelectSolution(best, fromPlot: false);
@@ -608,7 +608,7 @@ namespace NSGAIINonForms.UI
             {
                 IEnumerable<Chromosome> ordered = _fronts[f].Chromosomes
                     .OrderBy(c => c.Fitness.StudentObjective)
-                    .ThenBy(c => c.Fitness.Teacherobjective);
+                    .ThenBy(c => c.Fitness.TeacherObjective);
 
                 foreach (Chromosome c in ordered)
                 {
@@ -617,8 +617,8 @@ namespace NSGAIINonForms.UI
                         Index = rowNumber++,
                         Front = f + 1,
                         StudentObj = c.Fitness.StudentObjective,
-                        TeacherObj = c.Fitness.Teacherobjective,
-                        Conflicts = c.NoOfConflicts,
+                        TeacherObj = c.Fitness.TeacherObjective,
+                        Conflicts = c.NrOfConflicts,
                         Crowding = double.IsPositiveInfinity(c.CrowdingDistance)
                             ? "inf"
                             : $"{c.CrowdingDistance:0.###}",
@@ -673,8 +673,8 @@ namespace NSGAIINonForms.UI
             _lblSelectedSolution.Text =
                 $"Solutie selectata - front {chromosome.Rank} | " +
                 $"Studenti: {chromosome.Fitness.StudentObjective:0.##} | " +
-                $"Profesori: {chromosome.Fitness.Teacherobjective:0.##} | " +
-                $"Conflicte: {chromosome.NoOfConflicts}";
+                $"Profesori: {chromosome.Fitness.TeacherObjective:0.##} | " +
+                $"Conflicte: {chromosome.NrOfConflicts}";
 
             RenderWeeklySchedule();
             RenderAllActivitiesTable();

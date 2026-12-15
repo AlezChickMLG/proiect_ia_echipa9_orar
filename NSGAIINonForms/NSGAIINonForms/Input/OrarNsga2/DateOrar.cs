@@ -99,21 +99,9 @@ namespace OrarNsga2
             }
         }
 
-        public List<Activitate> GetActivitiesOfSemiGroup(string semiGroup)
-        {
-            return this.Activitati.Where(activity =>
-                activity.Participanti.Contains(semiGroup)
-            ).ToList();
-        }
-
         public List<string> GetSemigroups()
         {
             return this.Grupe.SelectMany(group => group.Semigrupe).ToList();
-        }
-
-        public int GetIndexOfActivity(Activitate activitate)
-        {
-            return this.Activitati.IndexOf(activitate);
         }
 
         public static DateOrar IncarcaDinFisier(string caleFisier)

@@ -7,10 +7,6 @@ namespace NSGAIINonForms.Algorithm
 {
     public class Gene
     {
-        // Slot si Sala sunt referinte catre obiectele din DateOrar (date citite din JSON, nu se modifica),
-        // deci pot fi comune intre gene. Pentru a schimba o gena se inlocuieste referinta, nu continutul.
-
-        // Slot este o combinatie dintre zi si ora, pentru a scade dimensiunea genei
         public Slot Slot { get; set; } = new();
 
         // Ori e saptamanal, ori e par / impar

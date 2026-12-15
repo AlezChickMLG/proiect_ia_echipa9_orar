@@ -14,7 +14,6 @@ namespace NSGAIINonForms.Algorithm
 
         public List<Chromosome> Chromosomes { get; set; }
 
-        // datele sunt incarcate o singura data (in Program) si primite aici
         public DateOrar DateOrar { get; set; }
 
         private Random _rand { get; set; } = new();
@@ -47,12 +46,12 @@ namespace NSGAIINonForms.Algorithm
             }
         }
 
-        // populatie din cromozomi existenti (ex. copiii sau parintii selectati)
+        // populatie din cromozomi existenti 
         public Population(DateOrar dateOrar, List<Chromosome> chromosomes, int populationSize)
         {
             DateOrar = dateOrar;
             PopulationSize = populationSize;
-            ProblemSize = chromosomes.First().NoOfGenes;
+            ProblemSize = chromosomes.First().NrOfGenes;
             Chromosomes = new();
                 
             for (int i = 0; i < populationSize; i++)
@@ -144,13 +143,12 @@ namespace NSGAIINonForms.Algorithm
             List<Population> fronts = new();
             Population firstFront = new Population(DateOrar, 0, ProblemSize);
 
-            // The number of chromosomes each chromosome dominates
+            //numar de cromozomi pe care fiecare cromozom ii domina
             List<List<int>> inferiorChromosomesOfChromosome = new();
 
-            // The number of chromosomes who dominate the specific chromosome
+            //numar de cromozomi care domina fiecare cromozom
             List<int> superiorChromosomesOfChromosome = Enumerable.Repeat(0, Chromosomes.Count()).ToList();
             
-            // Initial calculation
             for (int chromosomeIndex = 0; chromosomeIndex < Chromosomes.Count(); chromosomeIndex++)
             {
                 List<int> inferiorChromosomes = new();
@@ -160,13 +158,11 @@ namespace NSGAIINonForms.Algorithm
                 {
                     Chromosome subChromosome = Chromosomes[subChromosomeIndex];
 
-                    // If the chromosome dominates another chromosome
                     if (chromosome.Dominates(subChromosome))
                     {
                         inferiorChromosomes.Add(subChromosomeIndex);
                     }
 
-                    // If the subchromosome dominates the chromosome
                     else if (subChromosome.Dominates(chromosome))
                     {
                         superiorChromosomesOfChromosome[chromosomeIndex]++;
@@ -202,13 +198,10 @@ namespace NSGAIINonForms.Algorithm
                     {
                         superiorChromosomesOfChromosome[inferiorChromosomeIndex]--;
                         
-                        // Check to see if the chromosome has no superior chromosomes not assigned to a front
                         if (superiorChromosomesOfChromosome[inferiorChromosomeIndex] == 0)
                         {
-                            // Add its rank
                             Chromosomes[inferiorChromosomeIndex].Rank = rankIndex + 1;
 
-                            // Added it to the new front
                             currentFront.Chromosomes.Add(Chromosomes[inferiorChromosomeIndex]);
                         }
                     }
@@ -321,13 +314,13 @@ namespace NSGAIINonForms.Algorithm
 
             List<Chromosome> sorted = front.Chromosomes
                 .OrderBy(chromosome => chromosome.Fitness.StudentObjective)
-                .ThenBy(chromosome => chromosome.Fitness.Teacherobjective)
+                .ThenBy(chromosome => chromosome.Fitness.TeacherObjective)
                 .ToList();
 
             for (int index = 0; index < sorted.Count; index++)
             {
                 Chromosome chromosome = sorted[index];
-                Console.WriteLine($"{index + 1,4} | {chromosome.Fitness.StudentObjective,13} | {chromosome.Fitness.Teacherobjective,14} | {chromosome.NoOfConflicts,9}");
+                Console.WriteLine($"{index + 1,4} | {chromosome.Fitness.StudentObjective,13} | {chromosome.Fitness.TeacherObjective,14} | {chromosome.NrOfConflicts,9}");
             }
         }
     }

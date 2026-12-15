@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using OrarNsga2;
+﻿using OrarNsga2;
 
 namespace NSGAIINonForms.Algorithm
 {
